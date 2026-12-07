@@ -20,7 +20,9 @@ Several shortcodes are available to help you place things where they need to be.
 All information related to the referral status of a user can be found on the user edit page (Dashboard->Users->select a user). Here, you can view how many users the user has invited and who they were referred by.
 
 == Installation ==
-note: on activation plugin will create refer codes for all of your users.
+1. Upload the plugin files to `/wp-content/plugins/wp-referral-code`, or install the plugin directly through the WordPress Plugins screen.
+2. Activate the plugin through the **Plugins** screen in WordPress.
+3. Configure the options under **Referral Code** in the WordPress admin menu. Referral codes are generated automatically for each user on demand.
 
 == Screenshots ==
 1. Copy link shortcode example
@@ -32,6 +34,7 @@ note: on activation plugin will create refer codes for all of your users.
 
 = 2.0.0 =
 * Drop support for PHP 5.6 and WordPress versions below 6.0 (now requires PHP 7.4+ and WordPress 6.0+)
+* Stop generating referral codes for all users on plugin activation (codes are now generated lazily on demand)
 * Centralize plugin options and user meta key constants without breaking existing data or hooks
 * Harden AJAX handlers with capability checks and proper user existence validation
 * Fix users table invite count sorting, shortcode empty-attribute/HTML table markup, and referral relation deletion cleanup

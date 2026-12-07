@@ -20,15 +20,11 @@ if ( ! defined( 'WPINC' ) ) {
 class WP_Referral_Code_Activator {
 
 	/**
-	 * Sets a ref code meta for all users if they don't have any.
+	 * Runs on plugin activation.
 	 *
 	 * @since    1.0.0
 	 * @return   void
 	 */
 	public static function activate(): void {
-		$options     = WP_Referral_Code::get_options();
-		$code_length = (int) ( $options['code_length'] ?? WP_Referral_Code::DEFAULT_CODE_LENGTH );
-
-		wrc_set_ref_code_all_users( false, $code_length );
 	}
 }
