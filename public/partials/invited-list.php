@@ -1,3 +1,15 @@
+<?php
+/**
+ * Invited users list shortcode view.
+ *
+ * @var int[] $invited_users List of invited user IDs.
+ * @package WP_Referral_Code
+ */
+
+if ( ! defined( 'WPINC' ) ) {
+	die;
+}
+?>
 <?php if ( ! empty( $invited_users ) ) : ?>
 	<ul class="wrc-invited-users">
 		<?php foreach ( $invited_users as $user_id ) : ?>

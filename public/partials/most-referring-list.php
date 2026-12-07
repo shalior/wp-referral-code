@@ -1,3 +1,15 @@
+<?php
+/**
+ * Most referring users shortcode view.
+ *
+ * @var array $results Query results of top referring users.
+ * @package WP_Referral_Code
+ */
+
+if ( ! defined( 'WPINC' ) ) {
+	die;
+}
+?>
 <?php if ( ! empty( $results ) ) : ?>
 <table class="wrc-most-referring-table">
 	<thead class="wrc-most-referring-thead">
@@ -6,10 +18,15 @@
 		<td><?php esc_html_e( 'Count', 'wp-referral-code' ); ?></td>
 	</tr>
 	</thead>
-	<?php foreach ( $results as $result ) : ?>
 	<tbody class="wrc-most-referring-tbody">
+	<?php foreach ( $results as $result ) : ?>
+		<?php
+		$user = get_user_by( 'id', $result['id'] );
+		if ( false === $user ) {
+			continue;
+		}
+		?>
 		<tr>
-			<?php $user = get_user_by( 'id', $result['id'] ); ?>
 			<td><?php echo esc_html( apply_filters( 'wp_referral_code_most_referring_user_text', $user->user_login, $result['id'] ) ); ?></td>
 			<td><?php echo esc_html( $result['counted'] ); ?></td>
 		</tr>

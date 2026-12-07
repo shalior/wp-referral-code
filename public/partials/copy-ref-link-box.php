@@ -6,6 +6,9 @@
  * @package           WP_Referral_Code
  */
 
+if ( ! defined( 'WPINC' ) ) {
+	die;
+}
 ?>
 <div class="wprc-copy-link">
 	<div class="input-group" dir="rtl">

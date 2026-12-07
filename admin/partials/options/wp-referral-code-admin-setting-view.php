@@ -1,3 +1,14 @@
+<?php
+/**
+ * Admin settings page view.
+ *
+ * @package WP_Referral_Code
+ */
+
+if ( ! defined( 'WPINC' ) ) {
+	die;
+}
+?>
 <div class="wrap">
 	<h1><?php echo esc_html( get_admin_page_title() ); ?></h1>
 	<form action="options.php" method="post">
@@ -15,12 +26,12 @@
 
 <div class="wrap wrc-shortcodes-table">
 	<h1><?php esc_html_e( 'Available shortcodes', 'wp-referral-code' ); ?></h1>
-	<span style="margin: .5rem 0">Click on Shortcode to copy it</span>
+	<span style="margin: .5rem 0"><?php esc_html_e( 'Click on Shortcode to copy it', 'wp-referral-code' ); ?></span>
 	<table>
 		<thead>
 		<tr>
-			<th>Shortcode</th>
-			<th>Description</th>
+			<th><?php esc_html_e( 'Shortcode', 'wp-referral-code' ); ?></th>
+			<th><?php esc_html_e( 'Description', 'wp-referral-code' ); ?></th>
 		</tr>
 		</thead>
 		<tbody>
@@ -88,10 +99,10 @@
 
 <!-- Asking for review -->
 <div class="wrap" style="border: 1px solid #ddd; background-color: #f9f9f9; padding: 20px;">
-	<h3 style="margin-top: 0;">Enjoying the plugin?</h3>
-	<p>Help me out by leaving a review on WordPress.org.</p>
+	<h3 style="margin-top: 0;"><?php esc_html_e( 'Enjoying the plugin?', 'wp-referral-code' ); ?></h3>
+	<p><?php esc_html_e( 'Help me out by leaving a review on WordPress.org.', 'wp-referral-code' ); ?></p>
 	<a href="https://wordpress.org/support/plugin/wp-referral-code/reviews/#new-post" target="_blank">
-		Leave a review
+		<?php esc_html_e( 'Leave a review', 'wp-referral-code' ); ?>
 	</a>
 </div>
 
@@ -106,7 +117,6 @@
 <script>
 	jQuery(document).ready(function () {
 		jQuery('.wrc-shortcode').click(function () {
-			console.log('clicked');
 			var range = document.createRange();
 			range.selectNode(jQuery(this)[0]);
 			window.getSelection().removeAllRanges();

@@ -1,18 +1,45 @@
 <?php
+/**
+ * Plugin options management.
+ *
+ * @package    WP_Referral_Code
+ * @subpackage WP_Referral_Code/admin
+ */
+
+if ( ! defined( 'WPINC' ) ) {
+	die;
+}
 
 /**
- * Handles options of the plugin
+ * Handles options of the plugin.
  *
- * @access public
+ * @access     public
  * @package    WP_Referral_Code
  * @subpackage WP_Referral_Code/admin
  * @author     Shalior <contact@shalior.ir>
  */
 final class WP_Referral_Code_Settings {
 
-	private static $instance;
-	public $page_slug = 'wp-referral-code';
-	private $options;
+	/**
+	 * Singleton instance.
+	 *
+	 * @var self|null
+	 */
+	private static ?self $instance = null;
+
+	/**
+	 * Admin page slug.
+	 *
+	 * @var string
+	 */
+	public string $page_slug = 'wp-referral-code';
+
+	/**
+	 * Cached plugin options.
+	 *
+	 * @var array
+	 */
+	private array $options = [];
 
 	/**
 	 * Sets up needed actions/filters for the admin options to initialize.
@@ -22,207 +49,250 @@ final class WP_Referral_Code_Settings {
 	 * @access public
 	 */
 	public function __construct() {
-
 		if ( ! is_admin() ) {
 			return;
 		}
 
-		global $wp_referral_code_options;
+		$this->options = WP_Referral_Code::get_options();
 		$this->load_settings();
-		$this->options = $wp_referral_code_options;
 	}
 
 	/**
 	 * Returns the instance.
 	 *
-	 * @return object
+	 * @return WP_Referral_Code_Settings
 	 * @since  2.0.0
 	 * @access public
 	 */
-	public static function get_instance() {
-
-		if ( ! self::$instance ) {
-			self::$instance = new self();
-		}
+	public static function get_instance(): self {
+		self::$instance ??= new self();
 
 		return self::$instance;
 	}
 
-	public function load_settings() {
-		add_action( 'admin_init', array( $this, 'settings_init' ) );
-		add_action( 'admin_menu', array( $this, 'add_options_page' ) );
+	/**
+	 * Registers admin hooks for settings initialization and menu page.
+	 *
+	 * @return void
+	 */
+	public function load_settings(): void {
+		add_action( 'admin_init', [ $this, 'settings_init' ] );
+		add_action( 'admin_menu', [ $this, 'add_options_page' ] );
 	}
 
-
-	public function field_code_length( $args ) {
-		$option = $this->options;
-		// include html.
-		include_once WP_REFERRAL_CODE_PATH . 'admin/partials/options/field-code-length.php';
+	/**
+	 * Renders the code length setting field.
+	 *
+	 * @param array $args Field arguments.
+	 *
+	 * @return void
+	 */
+	public function field_code_length( array $args ): void {
+		$option = WP_Referral_Code::get_options();
+		include WP_REFERRAL_CODE_PATH . 'admin/partials/options/field-code-length.php';
 	}
 
-	public function field_register_url( $args ) {
-		$option = $this->options;
-		// include html.
-		include_once WP_REFERRAL_CODE_PATH . 'admin/partials/options/filed-register-url.php';
+	/**
+	 * Renders the register URL setting field.
+	 *
+	 * @param array $args Field arguments.
+	 *
+	 * @return void
+	 */
+	public function field_register_url( array $args ): void {
+		$option = WP_Referral_Code::get_options();
+		include WP_REFERRAL_CODE_PATH . 'admin/partials/options/field-register-url.php';
 	}
 
-	public function field_expiration_time( $args ) {
-		$option = $this->options;
-		// include html.
-		include_once WP_REFERRAL_CODE_PATH . 'admin/partials/options/field-expiration-time.php';
+	/**
+	 * Renders the expiration time setting field.
+	 *
+	 * @param array $args Field arguments.
+	 *
+	 * @return void
+	 */
+	public function field_expiration_time( array $args ): void {
+		$option = WP_Referral_Code::get_options();
+		include WP_REFERRAL_CODE_PATH . 'admin/partials/options/field-expiration-time.php';
 	}
 
-	public function field_show_referral_info_columns( $args ) {
-		$option = $this->options;
-		// include html.
-		include_once WP_REFERRAL_CODE_PATH . 'admin/partials/options/field-show-referral-info-cols.php';
+	/**
+	 * Renders the show referral info columns setting field.
+	 *
+	 * @param array $args Field arguments.
+	 *
+	 * @return void
+	 */
+	public function field_show_referral_info_columns( array $args ): void {
+		$option = WP_Referral_Code::get_options();
+		include WP_REFERRAL_CODE_PATH . 'admin/partials/options/field-show-referral-info-cols.php';
 	}
 
-	public function settings_init() {
-		// register a new setting.
-		$args = array(
+	/**
+	 * Registers plugin settings, sections, and fields.
+	 *
+	 * @return void
+	 */
+	public function settings_init(): void {
+		$args = [
 			'description'       => '',
-			'sanitize_callback' => array( $this, 'sanitize_callback' ),
+			'sanitize_callback' => [ $this, 'sanitize_callback' ],
 			'show_in_rest'      => false,
-		);
-		register_setting( $this->page_slug, 'wp_referral_code_options', $args );
-		// register a new section.
+		];
+		register_setting( $this->page_slug, WP_Referral_Code::OPTION_NAME, $args );
+
 		add_settings_section(
 			'wp_referral_code_section_1',
 			__( 'Settings', 'wp-referral-code' ),
-			function () {
-				// nothing!
-			},
+			'__return_empty_string',
 			$this->page_slug
 		);
 
-		// register url length.
 		add_settings_field(
-			'wp_referral_code_register_url', // as of WP 4.6 this value is used only internally
-			// use $args' label_for to populate the id inside the callback.
+			'wp_referral_code_register_url',
 			__( 'Register url', 'wp-referral-code' ),
-			array( $this, 'field_register_url' ),
+			[ $this, 'field_register_url' ],
 			$this->page_slug,
 			'wp_referral_code_section_1',
-			array(
+			[
 				'label_for' => 'register_url',
 				'class'     => 'wrc_row',
-			)
+			]
 		);
 
-		// code length field.
 		add_settings_field(
-			'wp_referral_code_code_length', // as of WP 4.6 this value is used only internally
-			// use $args' label_for to populate the id inside the callback.
+			'wp_referral_code_code_length',
 			__( 'Refer code length', 'wp-referral-code' ),
-			array( $this, 'field_code_length' ),
+			[ $this, 'field_code_length' ],
 			$this->page_slug,
 			'wp_referral_code_section_1',
-			array(
+			[
 				'label_for' => 'code_length',
 				'class'     => 'wrc_row',
-			)
+			]
 		);
 
 		add_settings_field(
-			'wp_referral_code_expiration_time', // as of WP 4.6 this value is used only internally
-			// use $args' label_for to populate the id inside the callback.
+			'wp_referral_code_expiration_time',
 			__( 'Expiration time(hours)', 'wp-referral-code' ),
-			array( $this, 'field_expiration_time' ),
+			[ $this, 'field_expiration_time' ],
 			$this->page_slug,
 			'wp_referral_code_section_1',
-			array(
+			[
 				'label_for' => 'expiration_time',
 				'class'     => 'wrc_row',
-			)
+			]
 		);
 
 		add_settings_field(
-			'wp_referral_code_show_referral_info_columns', // as of WP 4.6 this value is used only internally
-			// use $args' label_for to populate the id inside the callback.
-			__( 'Show referral info colums', 'wp-referral-code' ),
-			array( $this, 'field_show_referral_info_columns' ),
+			'wp_referral_code_show_referral_info_columns',
+			__( 'Show referral info columns', 'wp-referral-code' ),
+			[ $this, 'field_show_referral_info_columns' ],
 			$this->page_slug,
 			'wp_referral_code_section_1',
-			array(
+			[
 				'label_for' => 'show_referral_info_columns',
 				'class'     => 'wrc_row',
-			)
+			]
 		);
 	}
 
-	public function sanitize_callback( $data ) {
+	/**
+	 * Validates and sanitizes submitted settings.
+	 *
+	 * @param mixed $data Submitted settings data.
+	 *
+	 * @return array
+	 */
+	public function sanitize_callback( $data ): array {
+		$current_options = WP_Referral_Code::get_options();
+		$this->options   = $current_options;
 
-		$have_err = false;
-
-		// check if the data has changed.
-		if ( $this->options == $data ) {
-			return $data;
+		if ( ! is_array( $data ) ) {
+			return $current_options;
 		}
 
-		$expected_keys = array( 'code_length', 'register_url', 'expiration_time', 'show_referral_info_columns' );
+		$expected_keys = [ 'code_length', 'register_url', 'expiration_time', 'show_referral_info_columns' ];
 		$data_keys     = array_keys( $data );
 
-		// Check if $data_keys is a subset of $expected_keys.
+		// Reject unknown setting keys.
 		if ( array_diff( $data_keys, $expected_keys ) ) {
 			add_settings_error( $this->page_slug, $this->page_slug, __( 'Unknown setting!', 'wp-referral-code' ) );
-			return $this->options;
+			return $current_options;
 		}
 
-		// validate code_length.
-		if ( ! ( $data['code_length'] >= 3 && $data['code_length'] <= 10 && is_numeric( $data['code_length'] ) ) ) {
+		$have_err        = false;
+		$code_length     = $data['code_length'] ?? '';
+		$register_url    = isset( $data['register_url'] ) ? (string) $data['register_url'] : '';
+		$expiration_time = $data['expiration_time'] ?? '';
+
+		if ( ! is_numeric( $code_length ) || (int) $code_length < 3 || (int) $code_length > 10 ) {
 			add_settings_error( $this->page_slug, $this->page_slug, __( 'Chose a number between 3 & 10', 'wp-referral-code' ) );
 			$have_err = true;
 		}
-		// validate register_url.
-		if ( wrc_is_valid_url( $data['register_url'] ) === false ) {
+
+		if ( false === wrc_is_valid_url( $register_url ) ) {
 			add_settings_error( $this->page_slug, $this->page_slug, __( 'Register Url is not valid', 'wp-referral-code' ) );
 			$have_err = true;
 		}
 
-		if ( empty( $data['expiration_time'] ) || ! is_numeric( $data['expiration_time'] ) ) {
+		if ( ! is_numeric( $expiration_time ) || (int) $expiration_time <= 0 ) {
 			add_settings_error( $this->page_slug, $this->page_slug, __( 'Expiration time is not valid', 'wp-referral-code' ) );
 			$have_err = true;
 		}
 
-		// validate show cols.
-		if ( ! isset( $data['show_referral_info_columns'] ) || ! in_array( $data['show_referral_info_columns'], array( '0', '1' ) ) ) {
-			$data['show_referral_info_columns'] = 0;
+		$show_columns = isset( $data['show_referral_info_columns'] ) && in_array( (string) $data['show_referral_info_columns'], [ '0', '1' ], true )
+			? (string) $data['show_referral_info_columns']
+			: '0';
+
+		if ( $have_err ) {
+			return $current_options;
 		}
 
-		if ( ! $have_err ) {
-			// reset ref codes if no err found and code_length value has changed.
-			if ( $this->options['code_length'] != $data['code_length'] ) {
-				wrc_set_ref_code_all_users( true, $data['code_length'] );
-			}
+		$sanitized = [
+			'code_length'                => (int) $code_length,
+			'register_url'               => esc_url_raw( $register_url ),
+			'expiration_time'            => (int) $expiration_time,
+			'show_referral_info_columns' => $show_columns,
+		];
 
-			// sanitize.
-			$data['code_length']     = sanitize_text_field( $data['code_length'] );
-			$data['register_url']    = esc_url_raw( $data['register_url'] );
-			$data['expiration_time'] = sanitize_text_field( $data['expiration_time'] );
-
-			return $data;
+		// Reset ref codes if no error found and code_length value has changed.
+		if ( (int) $current_options['code_length'] !== $sanitized['code_length'] ) {
+			wrc_set_ref_code_all_users( true, $sanitized['code_length'] );
 		}
 
-		return $this->options;
+		$this->options                       = $sanitized;
+		$GLOBALS['wp_referral_code_options'] = $sanitized;
+
+		return $sanitized;
 	}
 
-	public function add_options_page() {
+	/**
+	 * Registers the plugin options page under Settings.
+	 *
+	 * @return void
+	 */
+	public function add_options_page(): void {
 		add_options_page(
 			'WP Referral Code Options',
 			'WP Referral Code',
 			'manage_options',
 			$this->page_slug,
-			array( $this, 'get_options_page_html' )
+			[ $this, 'get_options_page_html' ]
 		);
 	}
 
-	public function get_options_page_html() {
+	/**
+	 * Renders the plugin options page HTML.
+	 *
+	 * @return void
+	 */
+	public function get_options_page_html(): void {
 		if ( ! current_user_can( 'manage_options' ) ) {
 			return;
 		}
 
-		require_once WP_REFERRAL_CODE_PATH . 'admin/partials/options/wp-referral-code-admin-setting-view.php';
+		require WP_REFERRAL_CODE_PATH . 'admin/partials/options/wp-referral-code-admin-setting-view.php';
 	}
 }
 

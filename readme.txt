@@ -1,10 +1,10 @@
 === WP Referral Code ===
 Contributors: shalior
 Tags: referral marketing, refer, referral, affiliate, affiliate marketing
-Requires at least: 4.8
+Requires at least: 6.0
 Tested up to: 6.7
-Requires PHP: 5.6
-Stable tag: 1.4.12
+Requires PHP: 7.4
+Stable tag: 2.0.0
 License: GPLv3
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -29,6 +29,12 @@ note: on activation plugin will create refer codes for all of your users.
 4. Managing referrals in User edit page
 
 == Changelog ==
+
+= 2.0.0 =
+* Drop support for PHP 5.6 and WordPress versions below 6.0 (now requires PHP 7.4+ and WordPress 6.0+)
+* Centralize plugin options and user meta key constants without breaking existing data or hooks
+* Harden AJAX handlers with capability checks and proper user existence validation
+* Fix users table invite count sorting, shortcode empty-attribute/HTML table markup, and referral relation deletion cleanup
 
 = 1.4.12 =
 * minor fix to ensure default options are used

@@ -1,15 +1,18 @@
 <?php
 /**
- * Admin user-edit page view: Shows user's referral data
+ * Admin user-edit page view: Shows user's referral data.
  *
- * @var  WP_Refer_Code $ref_code classInstance
- * @var int $user_id user's id
- * @package wp-referral-code
+ * @var WP_Refer_Code $ref_code Class instance.
+ * @var int           $user_id  User's ID.
+ * @package WP_Referral_Code
  */
+
+if ( ! defined( 'WPINC' ) ) {
+	die;
+}
 
 $referrer_id       = $ref_code->get_referrer_id();
 $invited_users_ids = $ref_code->get_invited_users_id();
-
 ?>
 <br>
 <h2 id="wp-referral-code-user-edit"><?php esc_html_e( 'WP Referral Code', 'wp-referral-code' ); ?></h2>
@@ -18,11 +21,11 @@ $invited_users_ids = $ref_code->get_invited_users_id();
 	<tr>
 		<th><?php esc_html_e( 'Referral Code info', 'wp-referral-code' ); ?></th>
 		<td>
-			<!-- Lists  -->
+			<!-- Lists -->
 			<br>
 			<ul class="invited-users_list list">
 				<?php if ( ! empty( $referrer_id ) ) : ?>
-					<a href="<?php echo esc_url( admin_url( '/user-edit.php?user_id=' . $referrer_id . '#wp-referral-code-user-edit' ) ); ?>"  target="_blank">
+					<a href="<?php echo esc_url( admin_url( '/user-edit.php?user_id=' . $referrer_id . '#wp-referral-code-user-edit' ) ); ?>" target="_blank">
 						<?php esc_html_e( 'this user has been invited by ', 'wp-referral-code' ); ?>
 						<strong class="text-lg">
 							<?php
@@ -40,19 +43,19 @@ $invited_users_ids = $ref_code->get_invited_users_id();
 				<?php endif; ?>
 
 				<?php esc_html_e( 'This user\'s invite link: ', 'wp-referral-code' ); ?>
-				<a href="<?php esc_url( $ref_code->get_ref_link() ); ?>" target="_blank"><?php echo esc_url( $ref_code->get_ref_link() ); ?></a>
+				<a href="<?php echo esc_url( $ref_code->get_ref_link() ); ?>" target="_blank"><?php echo esc_url( $ref_code->get_ref_link() ); ?></a>
 				<br>
 				<hr>
 
 				<div style="margin: 1rem 0;">
-					<p><strong>Manually add a user to referred list</strong></p>
+					<p><strong><?php esc_html_e( 'Manually add a user to referred list', 'wp-referral-code' ); ?></strong></p>
 					<br>
 
-					<?php require_once WP_REFERRAL_CODE_PATH . 'admin/partials/user-select-search.php'; ?>
+					<?php require WP_REFERRAL_CODE_PATH . 'admin/partials/user-select-search.php'; ?>
 					<button style="background-color: #2ddd30; border-color: #389d05"
-							id="wrc-add-rel-button"
-							data-referrer-id="<?php echo esc_attr( $user_id ); ?>"
-							class="wrc-add-relation button button-small button-primary add">
+						id="wrc-add-rel-button"
+						data-referrer-id="<?php echo esc_attr( $user_id ); ?>"
+						class="wrc-add-relation button button-small button-primary add">
 						<?php esc_html_e( 'Add', 'wp-referral-code' ); ?>
 					</button>
 				</div>
@@ -67,15 +70,18 @@ $invited_users_ids = $ref_code->get_invited_users_id();
 					<?php
 					foreach ( $invited_users_ids as $invited_user_id ) :
 						$invited_user = new WP_User( $invited_user_id );
+						if ( ! $invited_user->exists() ) {
+							continue;
+						}
 						?>
 						<li class="invited-user-item item" id="<?php echo esc_attr( $invited_user_id ); ?>">
 							<a href="<?php echo esc_url( admin_url( '/user-edit.php?user_id=' . $invited_user_id ) ); ?>" target="_blank">
 								<?php echo esc_html( $invited_user->get( 'first_name' ) . ' ' . $invited_user->get( 'last_name' ) . "( $invited_user->user_login )" ); ?>
 							</a>
 							<button style="background-color: #dd382d; border-color: #dd382d"
-									class="wrc-remove-relation button button-small button-primary delete-permanently"
-									data-referrer-id="<?php echo esc_attr( $user_id ); ?>"
-									data-user-id="<?php echo esc_attr( $invited_user_id ); ?>">
+								class="wrc-remove-relation button button-small button-primary delete-permanently"
+								data-referrer-id="<?php echo esc_attr( $user_id ); ?>"
+								data-user-id="<?php echo esc_attr( $invited_user_id ); ?>">
 								<?php esc_html_e( 'Delete', 'wp-referral-code' ); ?>
 							</button>
 						</li>

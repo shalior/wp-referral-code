@@ -25,7 +25,12 @@
     <!-- Check up to 8 files simultaneously. -->
     <arg name="parallel" value="8"/>
 
-    <rule ref="WordPress-Core"/>
+    <rule ref="WordPress-Core">
+        <exclude name="Generic.Arrays.DisallowShortArraySyntax"/>
+        <exclude name="Universal.Arrays.DisallowShortArraySyntax"/>
+    </rule>
+
+    <rule ref="Generic.Arrays.DisallowLongArraySyntax"/>
 
     <!-- Include the WordPress-Extra standard. -->
     <rule ref="WordPress-Extra">
@@ -73,8 +78,8 @@
     For more information, also see:
     https://github.com/PHPCompatibility/PHPCompatibility
     -->
-<!--        <config name="minimum_supported_wp_version" value="4.8" />-->
-<!--        <config name="testVersion" value="5.6-"/>-->
+<!--        <config name="minimum_supported_wp_version" value="6.0" />-->
+<!--        <config name="testVersion" value="7.4-"/>-->
 <!--        <rule ref="PHPCompatibilityWP"/>-->
 
     <!--
@@ -82,7 +87,7 @@
     the wiki:
     https://github.com/WordPress/WordPress-Coding-Standards/wiki/Customizable-sniff-properties
     -->
-    <config name="minimum_supported_wp_version" value="4.8"/>
+    <config name="minimum_supported_wp_version" value="6.0"/>
 
     <rule ref="WordPress.WP.I18n">
         <properties>

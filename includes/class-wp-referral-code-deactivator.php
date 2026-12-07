@@ -1,7 +1,6 @@
 <?php
-
 /**
- * Fired during plugin deactivation
+ * Fired during plugin deactivation.
  *
  * @link       http://shalior.ir/wp-referal-code
  * @since      1.0.0
@@ -10,15 +9,22 @@
  * @subpackage WP_Referral_Code/includes
  * @author     Shalior <contact@shalior.ir>
  */
+
+if ( ! defined( 'WPINC' ) ) {
+	die;
+}
+
+/**
+ * Plugin deactivation handler.
+ */
 class WP_Referral_Code_Deactivator {
 
 	/**
-	 * Short Description. (use period)
-	 *
-	 * Long Description.
+	 * Runs on plugin deactivation.
 	 *
 	 * @since    1.0.0
+	 * @return   void
 	 */
-	public static function deactivate() {
+	public static function deactivate(): void {
 	}
 }

@@ -10,7 +10,9 @@
  * Plugin Name:       WP Referral Code
  * Plugin URI:        http://shalior.ir/wp-referral-code
  * Description:       This plugin brings referral marketing to your WordPress website. It's dead simple, fast, customizable, and it's all free!
- * Version:           1.4.12
+ * Version:           2.0.0
+ * Requires at least: 6.0
+ * Requires PHP:      7.4
  * Author:            Shalior <contact@shalior.ir>
  * Author URI:        http://shalior.ir/
  * License:           GPL-2.0+
@@ -26,12 +28,12 @@ if ( ! defined( 'WPINC' ) ) {
 // holds the plugin path.
 define( 'WP_REFERRAL_CODE_PATH', plugin_dir_path( __FILE__ ) );
 define( 'WP_REFERRAL_CODE_URI', plugin_dir_url( __FILE__ ) );
-define( 'WP_REFERRAL_CODE_VERSION', '1.4.12' );
+define( 'WP_REFERRAL_CODE_VERSION', '2.0.0' );
 
 /**
  * The code that runs during plugin activation.
  */
-function activate_wp_referral_code() {
+function activate_wp_referral_code(): void {
 	require_once plugin_dir_path( __FILE__ ) . 'includes/class-wp-referral-code-activator.php';
 	WP_Referral_Code_Activator::activate();
 }
@@ -39,7 +41,7 @@ function activate_wp_referral_code() {
 /**
  * The code that runs during plugin deactivation.
  */
-function deactivate_wp_referral_code() {
+function deactivate_wp_referral_code(): void {
 	require_once plugin_dir_path( __FILE__ ) . 'includes/class-wp-referral-code-deactivator.php';
 	WP_Referral_Code_Deactivator::deactivate();
 }
@@ -58,30 +60,14 @@ require plugin_dir_path( __FILE__ ) . 'includes/class-wp-referral-code.php';
  *
  * @since    1.0.0
  */
-function run_wp_referral_code() {
+function run_wp_referral_code(): void {
 
 	WP_Referral_Code::get_instance();
 }
 
 
-$default_options = array(
-	'code_length'                => 6,
-	'register_url'               => wp_registration_url(),
-	'expiration_time'            => 10,
-	'show_referral_info_columns' => '1',
-);
-
-// gets necessary options.
-$wp_referral_code_options = get_option(
-	'wp_referral_code_options',
-	$default_options
-);
-
-// merge default options with the saved options.
-$wp_referral_code_options = wp_parse_args(
-	$wp_referral_code_options,
-	$default_options
-);
+// Populate global options from canonical source for backward compatibility.
+$wp_referral_code_options = WP_Referral_Code::get_options();
 
 // runs the plugin.
 run_wp_referral_code();
