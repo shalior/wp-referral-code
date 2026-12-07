@@ -28,9 +28,30 @@ if ( ! file_exists( "{$_tests_dir}/includes/functions.php" ) ) {
 require_once "{$_tests_dir}/includes/functions.php";
 
 /**
+ * Pluggable cookie setter for CLI/PHPUnit runs where headers are already sent.
+ * Records cookie writes in $GLOBALS['wrc_test_cookies'] for assertions.
+ *
+ * @param string $name   Cookie name.
+ * @param mixed  $value  Cookie value.
+ * @param int    $expire Expiration timestamp.
+ */
+if ( ! function_exists( 'wrc_set_cookie' ) ) {
+	function wrc_set_cookie( $name, $value, $expire = 0 ) {
+		if ( ! isset( $GLOBALS['wrc_test_cookies'] ) ) {
+			$GLOBALS['wrc_test_cookies'] = array();
+		}
+		$GLOBALS['wrc_test_cookies'][ $name ] = array(
+			'value'  => $value,
+			'expire' => $expire,
+		);
+	}
+}
+
+/**
  * Manually load the plugin being tested.
  */
 function _manually_load_plugin() {
+	global $wp_referral_code_options;
 	require dirname( __FILE__, 2 ) . '/wp-referral-code.php';
 }
 
