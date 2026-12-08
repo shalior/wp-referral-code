@@ -5,8 +5,8 @@ Requires at least: 6.0
 Tested up to: 6.7
 Requires PHP: 7.4
 Stable tag: 2.0.0
-License: GPLv3
-License URI: https://www.gnu.org/licenses/gpl-3.0.html
+License: GPLv2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
 This plugin brings referral marketing to your WordPress website. It's dead simple, fast, customizable, and it's all free!
 
@@ -15,9 +15,21 @@ WP Referral Code is a WordPress plugin that helps you generate a unique referral
 
 This plugin is dependent only on the WordPress core and can be used with all other plugins. However, the logic after successful referral registration is up to you. To help with this, two important hooks are provided. For more information on how to use them, please refer to the plugin documentation, which can be found on the plugin website [Documentation](http://shalior.ir/wp-referral-code "Shalior").
 
-Several shortcodes are available to help you place things where they need to be. A list of these shortcodes can be found in the plugin options.
+Six dedicated **Block Editor (Gutenberg) blocks** (under the **WP Referral Code** category) and matching **shortcodes** are available so you can place and customize referral widgets anywhere on your site:
 
-All information related to the referral status of a user can be found on the user edit page (Dashboard->Users->select a user). Here, you can view how many users the user has invited and who they were referred by.
+* **Copy Referral Link** (`wp-referral-code/copy-ref-link` / `[wp-referral-code var="copy_ref_link"]`)
+* **Referral Code** (`wp-referral-code/ref-code` / `[wp-referral-code var="ref_code"]`)
+* **Referral Link** (`wp-referral-code/ref-link` / `[wp-referral-code var="ref_link"]`)
+* **Invited Users Count** (`wp-referral-code/invited-count` / `[wp-referral-code var="invited_count"]`)
+* **Invited Users List** (`wp-referral-code/invited-list` / `[wp-referral-code var="invited_list"]`)
+* **Top Referring Users** (`wp-referral-code/most-referring-users` / `[wp-referral-code var="most_referring_users"]`)
+
+A full reference of shortcodes, attributes, and block equivalents is available in the plugin settings page.
+
+All information related to the referral status of a user can be found on the user edit and profile pages (Dashboard -> Users -> select a user or Your Profile). Here, you can view how many users the user has invited and who they were referred by.
+
+= Source Code =
+Unminified source code for the compiled Block Editor JavaScript bundles (`blocks/build/`) and admin script (`admin/js/main.min.js`) is publicly available on GitHub at [github.com/shalior/wp-referral-code](https://github.com/shalior/wp-referral-code) (`blocks/src/` and `admin/js/`). Assets can be rebuilt with `npm install && npm run build`.
 
 == Installation ==
 1. Upload the plugin files to `/wp-content/plugins/wp-referral-code`, or install the plugin directly through the WordPress Plugins screen.
@@ -34,10 +46,13 @@ All information related to the referral status of a user can be found on the use
 
 = 2.0.0 =
 * Drop support for PHP 5.6 and WordPress versions below 6.0 (now requires PHP 7.4+ and WordPress 6.0+)
+* Add 6 dynamic Gutenberg editor blocks under the "WP Referral Code" category with live preview, sample-data preview toggle, and native styling/Inspector controls
+* Refactor shortcode and block rendering into a shared renderer and add backward-compatible customization options to all shortcodes
 * Stop generating referral codes for all users on plugin activation (codes are now generated lazily on demand)
+* Show referral information on user profile pages (`profile.php`) in addition to user edit pages (`user-edit.php`)
 * Centralize plugin options and user meta key constants without breaking existing data or hooks
 * Harden AJAX handlers with capability checks and proper user existence validation
-* Fix users table invite count sorting, shortcode empty-attribute/HTML table markup, and referral relation deletion cleanup
+* Fix users table invite count sorting, multi-instance copy link tooltips, shortcode empty-attribute/HTML table markup, and referral relation deletion cleanup
 
 = 1.4.12 =
 * minor fix to ensure default options are used

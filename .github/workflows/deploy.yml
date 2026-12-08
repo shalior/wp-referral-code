@@ -15,6 +15,52 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v7
 
+      - name: Validate release metadata and built assets
+        run: |
+          set -euo pipefail
+
+          TAG_VERSION="${GITHUB_REF_NAME#v}"
+          HEADER_VERSION="$(grep -E '^[[:space:]]*\*[[:space:]]*Version:' wp-referral-code.php | awk '{print $NF}' | tr -d '\r')"
+          CONST_VERSION="$(grep -E "define\([[:space:]]*'WP_REFERRAL_CODE_VERSION'" wp-referral-code.php | sed -E "s/.*'WP_REFERRAL_CODE_VERSION',[[:space:]]*'([^']+)'.*/\1/")"
+          STABLE_TAG="$(grep -E '^Stable tag:' readme.txt | awk '{print $NF}' | tr -d '\r')"
+
+          echo "Release tag: $TAG_VERSION"
+          echo "Plugin header Version: $HEADER_VERSION"
+          echo "WP_REFERRAL_CODE_VERSION: $CONST_VERSION"
+          echo "readme.txt Stable tag: $STABLE_TAG"
+
+          if [[ "$TAG_VERSION" != "$HEADER_VERSION" || "$TAG_VERSION" != "$CONST_VERSION" || "$TAG_VERSION" != "$STABLE_TAG" ]]; then
+            echo "::error::Version mismatch across release tag, wp-referral-code.php, and readme.txt."
+            exit 1
+          fi
+
+          if [[ ! -f admin/js/main.min.js ]]; then
+            echo "::error::Missing compiled admin/js/main.min.js. Run npm run build and commit build output."
+            exit 1
+          fi
+
+          for src_block in blocks/src/*/block.json; do
+            slug="$(basename "$(dirname "$src_block")")"
+            for required in block.json index.js index.asset.php; do
+              target="blocks/build/${slug}/${required}"
+              if [[ ! -f "$target" ]]; then
+                echo "::error::Missing compiled block asset: ${target}. Run npm run build and commit build output."
+                exit 1
+              fi
+            done
+            if grep -q "react-jsx-runtime" "blocks/build/${slug}/index.asset.php"; then
+              echo "::error::Block ${slug} depends on react-jsx-runtime, which breaks WordPress 6.0-6.5 compatibility."
+              exit 1
+            fi
+          done
+
+          find admin blocks includes public wp-referral-code.php -name '*.php' -exec php -l {} + >/dev/null
+
+          if git archive HEAD | tar -t | grep -E '^(tests/|vendor/|node_modules/|blocks/src/|blocks/webpack\.config\.js)'; then
+            echo "::error::Development files were found in git archive output. Check .gitattributes."
+            exit 1
+          fi
+
       - name: WordPress Plugin Deploy
         id: deploy
         uses: 10up/action-wordpress-plugin-deploy@stable
@@ -30,4 +76,3 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: gh release upload "${{ github.event.release.tag_name }}" "${{ steps.deploy.outputs.zip-path }}" --clobber
-

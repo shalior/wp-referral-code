@@ -15,8 +15,8 @@
  * Requires PHP:      7.4
  * Author:            Shalior <contact@shalior.ir>
  * Author URI:        http://shalior.ir/
- * License:           GPL-2.0+
- * License URI:       http://www.gnu.org/licenses/gpl-2.0.txt
+ * License:           GPL-2.0-or-later
+ * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
  * Text Domain:       wp-referral-code
  */
 

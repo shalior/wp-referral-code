@@ -71,15 +71,17 @@ class Shalior_Referral_Code_Generator {
 	 * @return string
 	 */
 	private function generate_ref_code( int $length ): string {
-		$length = max( 1, $length );
-		$code   = '';
+		$length   = max( 1, $length );
+		$code     = '';
+		$code_len = 0;
 
 		try {
-			while ( strlen( $code ) < $length ) {
+			while ( $code_len < $length ) {
 				$bytes    = random_bytes( max( $length, 8 ) );
 				$encoded  = base64_encode( $bytes ); // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.obfuscation_base64_encode
 				$stripped = strtolower( str_replace( [ '=', '+', '/' ], '', $encoded ) );
 				$code    .= $stripped;
+				$code_len = strlen( $code );
 			}
 		} catch ( Exception $exception ) {
 			return strtolower( wp_generate_password( $length, false, false ) );
