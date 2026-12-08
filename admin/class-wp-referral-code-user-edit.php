@@ -66,7 +66,7 @@ final class Shalior_Grs_User_Edit {
 		wp_enqueue_style( 'wp-referral-code-user-edit', WP_REFERRAL_CODE_URI . 'admin/css/user-edit.css', [ 'select2' ], WP_REFERRAL_CODE_VERSION, 'all' );
 
 		wp_enqueue_script( 'select2', WP_REFERRAL_CODE_URI . 'admin/js/select2.full.min.js', [ 'jquery' ], WP_REFERRAL_CODE_VERSION, true );
-		wp_enqueue_script( 'wp-referral-code-main', WP_REFERRAL_CODE_URI . 'admin/js/main.min.js', [ 'jquery', 'select2' ], WP_REFERRAL_CODE_VERSION, true );
+		wp_enqueue_script( 'wp-referral-code-main', WP_REFERRAL_CODE_URI . 'admin/js/user-edit.js', [ 'jquery', 'select2', 'wp-a11y' ], WP_REFERRAL_CODE_VERSION, true );
 
 		wp_localize_script(
 			'wp-referral-code-main',

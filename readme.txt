@@ -29,7 +29,7 @@ A full reference of shortcodes, attributes, and block equivalents is available i
 All information related to the referral status of a user can be found on the user edit and profile pages (Dashboard -> Users -> select a user or Your Profile). Here, you can view how many users the user has invited and who they were referred by.
 
 = Source Code =
-Unminified source code for the compiled Block Editor JavaScript bundles (`blocks/build/`) and admin script (`admin/js/main.min.js`) is publicly available on GitHub at [github.com/shalior/wp-referral-code](https://github.com/shalior/wp-referral-code) (`blocks/src/` and `admin/js/`). Assets can be rebuilt with `npm install && npm run build`.
+Unminified source code for the compiled Block Editor JavaScript bundles (`blocks/build/`) is publicly available on GitHub at [github.com/shalior/wp-referral-code](https://github.com/shalior/wp-referral-code) (`blocks/src/`). Assets can be rebuilt with `npm install && npm run build`.
 
 == Installation ==
 1. Upload the plugin files to `/wp-content/plugins/wp-referral-code`, or install the plugin directly through the WordPress Plugins screen.

@@ -34,11 +34,6 @@ jobs:
             exit 1
           fi
 
-          if [[ ! -f admin/js/main.min.js ]]; then
-            echo "::error::Missing compiled admin/js/main.min.js. Run npm run build and commit build output."
-            exit 1
-          fi
-
           for src_block in blocks/src/*/block.json; do
             slug="$(basename "$(dirname "$src_block")")"
             for required in block.json index.js index.asset.php; do
