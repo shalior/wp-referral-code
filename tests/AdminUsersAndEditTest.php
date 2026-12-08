@@ -118,4 +118,50 @@ class AdminUsersAndEditTest extends WP_UnitTestCase {
 		$user_edit->validate_ref_code( $missing_errors, true, $user_obj );
 		$this->assertEmpty( $missing_errors->get_error_codes() );
 	}
+
+	public function test_profile_screen_shows_referral_info_for_admins_only(): void {
+		$admin_id      = self::factory()->user->create( [ 'role' => 'administrator' ] );
+		$subscriber_id = self::factory()->user->create( [ 'role' => 'subscriber' ] );
+
+		set_current_screen( 'profile' );
+		$_SERVER['REQUEST_URI'] = '/wp-admin/profile.php';
+
+		$user_edit   = new Shalior_Grs_User_Edit();
+		$search_user = new Shalior_Search_User();
+
+		$this->assertNotFalse( has_action( 'load-profile.php', [ $user_edit, 'load_user_edit' ] ) );
+		$this->assertNotFalse( has_action( 'load-user-edit.php', [ $user_edit, 'load_user_edit' ] ) );
+		$this->assertNotFalse( has_action( 'load-profile.php', [ $search_user, 'load_user_edit' ] ) );
+		$this->assertNotFalse( has_action( 'load-user-edit.php', [ $search_user, 'load_user_edit' ] ) );
+
+		// Subscribers should not get profile fields hooked on load-profile.php.
+		wp_set_current_user( $subscriber_id );
+		$user_edit->load_user_edit();
+		$this->assertFalse( has_action( 'show_user_profile', [ $user_edit, 'profile_fields' ] ) );
+
+		// Administrators should get profile fields hooked and rendered on show_user_profile.
+		wp_set_current_user( $admin_id );
+		$user_edit->load_user_edit();
+		$this->assertNotFalse( has_action( 'show_user_profile', [ $user_edit, 'profile_fields' ] ) );
+
+		$admin_user = get_userdata( $admin_id );
+		$ref_code   = ( new WP_Refer_Code( $admin_id ) )->get_ref_code();
+
+		ob_start();
+		$user_edit->profile_fields( $admin_user );
+		$output = ob_get_clean();
+
+		$this->assertStringContainsString( 'wp-referral-code-user-edit', $output );
+		$this->assertStringContainsString( $ref_code, $output );
+
+		// Clean up hooks added by test instances.
+		remove_action( 'load-user-edit.php', [ $user_edit, 'load_user_edit' ] );
+		remove_action( 'load-profile.php', [ $user_edit, 'load_user_edit' ] );
+		remove_action( 'load-user-edit.php', [ $search_user, 'load_user_edit' ] );
+		remove_action( 'load-profile.php', [ $search_user, 'load_user_edit' ] );
+		remove_action( 'show_user_profile', [ $user_edit, 'profile_fields' ], 1 );
+		remove_action( 'edit_user_profile', [ $user_edit, 'profile_fields' ], 1 );
+		remove_action( 'profile_update', [ $user_edit, 'update_ref_code' ], 10 );
+		remove_action( 'user_profile_update_errors', [ $user_edit, 'validate_ref_code' ], 10 );
+	}
 }

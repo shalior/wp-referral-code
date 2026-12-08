@@ -36,8 +36,9 @@ final class Shalior_Search_User {
 			return;
 		}
 
-		// Only run our customization on the 'user-edit.php' page in the admin.
+		// Only run our customization on the 'user-edit.php' and 'profile.php' pages in the admin.
 		add_action( 'load-user-edit.php', [ $this, 'load_user_edit' ] );
+		add_action( 'load-profile.php', [ $this, 'load_user_edit' ] );
 		add_action( 'wp_ajax_wp_referral_code_search_user_select2', [ $this, 'ajax_search_user' ] );
 	}
 
@@ -49,6 +50,10 @@ final class Shalior_Search_User {
 	 * @access public
 	 */
 	public function load_user_edit(): void {
+		if ( ! current_user_can( 'promote_users' ) ) {
+			return;
+		}
+
 		wp_enqueue_script( 'select2', WP_REFERRAL_CODE_URI . 'admin/js/select2.full.min.js', [ 'jquery' ], WP_REFERRAL_CODE_VERSION, true );
 		wp_enqueue_style( 'select2', WP_REFERRAL_CODE_URI . 'admin/css/select2.min.css', [], WP_REFERRAL_CODE_VERSION, 'all' );
 	}

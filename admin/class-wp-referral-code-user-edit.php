@@ -37,8 +37,9 @@ final class Shalior_Grs_User_Edit {
 			return;
 		}
 
-		// Only run our customization on the 'user-edit.php' page in the admin.
+		// Only run our customization on the 'user-edit.php' and 'profile.php' pages in the admin.
 		add_action( 'load-user-edit.php', [ $this, 'load_user_edit' ] );
+		add_action( 'load-profile.php', [ $this, 'load_user_edit' ] );
 		add_action( 'wp_ajax_wp_referral_code_delete_user_relation', [ $this, 'ajax_delete_user_relation' ] );
 		add_action( 'wp_ajax_wp_referral_code_add_user_relation', [ $this, 'ajax_add_user_relation' ] );
 	}
@@ -51,6 +52,10 @@ final class Shalior_Grs_User_Edit {
 	 * @access public
 	 */
 	public function load_user_edit(): void {
+		if ( ! current_user_can( 'promote_users' ) ) {
+			return;
+		}
+
 		add_action( 'show_user_profile', [ $this, 'profile_fields' ], 1 );
 		add_action( 'edit_user_profile', [ $this, 'profile_fields' ], 1 );
 
