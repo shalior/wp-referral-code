@@ -1,16 +1,29 @@
 name: WPCS checker
-on: push
+
+on:
+  push:
+    branches:
+      - '**'
+
+permissions:
+  contents: write
+
 jobs:
   linter_name:
     name: runner / phpcs
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v2
-      - uses: shalior/wordpress-phpcs-action@master
+      - name: Checkout code
+        uses: actions/checkout@v7
+
+      - name: Run WPCS
+        uses: shalior/wordpress-phpcs-action@master
         with:
-          github_token: ${{ secrets.github_token }}
+          github_token: ${{ secrets.GITHUB_TOKEN }}
           use_default_configuration_file: true
           phpcs_args: '-n' # ignore warnings
-      - uses: stefanzweifel/git-auto-commit-action@v4
+
+      - name: Commit PHPCS fixes
+        uses: stefanzweifel/git-auto-commit-action@v7
         with:
-         commit_message: Apply PHPCS fixes
+          commit_message: Apply PHPCS fixes

@@ -1,16 +1,25 @@
 name: "WordPress version checker"
+
 on:
   push:
     branches:
       - master
   schedule:
     - cron: '0 0 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
 
 jobs:
   wordpress-version-checker:
     runs-on: ubuntu-latest
     steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+
       - name: WordPress version checker
-        uses: skaut/wordpress-version-checker@v1.0.0
+        uses: skaut/wordpress-version-checker@v2.2.3
         with:
           repo-token: ${{ secrets.GITHUB_TOKEN }}
