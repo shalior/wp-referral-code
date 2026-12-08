@@ -152,7 +152,23 @@ class AdminUsersAndEditTest extends WP_UnitTestCase {
 		$output = ob_get_clean();
 
 		$this->assertStringContainsString( 'wp-referral-code-user-edit', $output );
+		$this->assertStringContainsString( 'wrc-user-profile-table', $output );
+		$this->assertStringContainsString( 'wrc_new_ref_code', $output );
+		$this->assertStringContainsString( 'wrc-copy-ref-link', $output );
 		$this->assertStringContainsString( $ref_code, $output );
+		$this->assertTrue( wp_style_is( 'wp-referral-code-user-edit', 'enqueued' ) );
+
+		// Format user name falls back cleanly when first/last name are empty.
+		$fallback_user_id = self::factory()->user->create(
+			[
+				'user_login'   => 'noname_user',
+				'display_name' => 'NoName Display',
+				'first_name'   => '',
+				'last_name'    => '',
+			]
+		);
+		$fallback_user    = get_userdata( $fallback_user_id );
+		$this->assertSame( 'NoName Display', Shalior_Grs_User_Edit::format_user_name( $fallback_user ) );
 
 		// Clean up hooks added by test instances.
 		remove_action( 'load-user-edit.php', [ $user_edit, 'load_user_edit' ] );

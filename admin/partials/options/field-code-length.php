@@ -8,26 +8,42 @@
 if ( ! defined( 'WPINC' ) ) {
 	die;
 }
+
+$wrc_field_id    = $args['label_for'];
+$wrc_code_length = (int) ( $option[ $wrc_field_id ] ?? WP_Referral_Code::DEFAULT_CODE_LENGTH );
 ?>
-<!-- refer code length HTML -->
-<input style="padding: .3em;" type="number"
-	id="<?php echo esc_attr( $args['label_for'] ); ?>"
-	name="wp_referral_code_options[<?php echo esc_attr( $args['label_for'] ); ?>]"
-	value="<?php echo esc_attr( $option[ $args['label_for'] ] ?? WP_Referral_Code::DEFAULT_CODE_LENGTH ); ?>">
+<fieldset>
+	<legend class="screen-reader-text">
+		<span><?php esc_html_e( 'Referral Code Length', 'wp-referral-code' ); ?></span>
+	</legend>
+	<input
+		type="number"
+		id="<?php echo esc_attr( $wrc_field_id ); ?>"
+		class="small-text"
+		name="wp_referral_code_options[<?php echo esc_attr( $wrc_field_id ); ?>]"
+		value="<?php echo esc_attr( (string) $wrc_code_length ); ?>"
+		min="3"
+		max="10"
+		step="1"
+		required
+	>
+	<span class="wrc-input-unit"><?php esc_html_e( 'characters', 'wp-referral-code' ); ?></span>
+	<p class="description">
+		<?php esc_html_e( '3–10 characters. Applies to new codes only unless reset below.', 'wp-referral-code' ); ?>
+	</p>
 
-<div style="
-	background-color: #ef4444;
-	color: #ffebeb;
-	padding: .5rem 1rem;
-	margin-top: .3rem;
-	border-radius: 5px;
-	font-size:.8rem;
-	display:flex;
-	align-items: center
-">
-	<!-- WordPress admin danger icon -->
-	<i class="dashicons dashicons-warning" style="color:#ffebeb; margin-right: 5px"></i>
-
-	<?php esc_html_e( 'Changing this option will reset refer code of all users', 'wp-referral-code' ); ?>
-</div>
-<!-- refer code length HTML -->
+	<div class="wrc-field-suboption">
+		<label for="reset_existing_codes">
+			<input
+				type="checkbox"
+				id="reset_existing_codes"
+				name="wp_referral_code_options[reset_existing_codes]"
+				value="1"
+			>
+			<?php esc_html_e( 'Reset referral codes for all existing users', 'wp-referral-code' ); ?>
+		</label>
+		<p class="description">
+			<?php esc_html_e( 'Regenerates all existing codes on save and invalidates previously shared links.', 'wp-referral-code' ); ?>
+		</p>
+	</div>
+</fieldset>

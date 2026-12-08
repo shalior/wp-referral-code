@@ -37,10 +37,10 @@ Unminified source code for the compiled Block Editor JavaScript bundles (`blocks
 3. Configure the options under **Referral Code** in the WordPress admin menu. Referral codes are generated automatically for each user on demand.
 
 == Screenshots ==
-1. Copy link shortcode example
-2. Options page
-3. List of shortcodes
-4. Managing referrals in User edit page
+1. Copy Referral Link block and shortcode example
+2. WP Referral Code settings page
+3. Available shortcodes and Block Editor blocks
+4. Managing referrals on the User edit screen
 
 == Changelog ==
 

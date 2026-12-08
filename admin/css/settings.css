@@ -1,0 +1,273 @@
+/**
+ * WP Referral Code — Admin Settings Page Styles
+ *
+ * Designed to harmonize with native WordPress core Settings pages.
+ *
+ * @package WP_Referral_Code
+ */
+
+.wrc-settings-wrap {
+	max-width: 1120px;
+}
+
+.wrc-settings-wrap .form-table {
+	margin-top: 0.5em;
+}
+
+.wrc-settings-wrap .form-table th {
+	padding-top: 15px;
+	padding-bottom: 15px;
+}
+
+.wrc-settings-wrap .form-table td {
+	padding-top: 12px;
+	padding-bottom: 12px;
+}
+
+.wrc-settings-wrap .form-table td p.description {
+	max-width: 68ch;
+}
+
+.wrc-settings-wrap .regular-text.code {
+	width: 100%;
+	max-width: 34em;
+}
+
+.wrc-input-unit {
+	margin-inline-start: 6px;
+	color: #50575e;
+	vertical-align: middle;
+}
+
+.wrc-link-preview {
+	word-break: break-all;
+}
+
+.wrc-link-preview code {
+	font-size: 12px;
+	padding: 2px 5px;
+	border-radius: 2px;
+}
+
+.wrc-field-suboption {
+	margin-top: 12px;
+}
+
+.wrc-settings-divider {
+	margin: 24px 0 20px;
+	border: 0;
+	border-top: 1px solid #dcdcde;
+}
+
+/* Shortcodes & Editor Blocks reference table */
+.wrc-shortcodes-section > h2 {
+	margin-bottom: 6px;
+}
+
+.wrc-shortcodes-section > .description {
+	margin-top: 0;
+	margin-bottom: 12px;
+}
+
+.wrc-shortcodes-table {
+	margin-top: 0;
+}
+
+.wrc-shortcodes-table thead th {
+	font-weight: 600;
+}
+
+.wrc-shortcodes-table td {
+	vertical-align: top;
+	padding-top: 11px;
+	padding-bottom: 11px;
+}
+
+.wrc-shortcodes-table .wrc-col-shortcode {
+	width: 33%;
+}
+
+.wrc-shortcodes-table .wrc-col-block {
+	width: 28%;
+}
+
+.wrc-shortcodes-table .wrc-col-description {
+	width: 39%;
+}
+
+.wrc-shortcode-row {
+	cursor: pointer;
+	transition: background-color 0.12s ease;
+}
+
+.wrc-shortcodes-table tbody .wrc-shortcode-row:hover {
+	background-color: #f0f6fc;
+}
+
+.wrc-shortcodes-table tbody .wrc-shortcode-row.is-copied {
+	background-color: #edfaef;
+}
+
+.wrc-shortcode-cell {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 6px;
+}
+
+.wrc-shortcode {
+	display: inline-block;
+	padding: 3px 6px;
+	font-size: 12px;
+	line-height: 1.5;
+	border-radius: 2px;
+	word-break: break-word;
+}
+
+.wrc-shortcode:focus-visible {
+	outline: none;
+	box-shadow: 0 0 0 1px #2271b1;
+}
+
+.wrc-copied-badge {
+	display: none;
+	font-size: 12px;
+	font-weight: 600;
+	color: #007017;
+}
+
+.wrc-shortcode-row.is-copied .wrc-copied-badge {
+	display: inline-block;
+}
+
+.wrc-block-title {
+	display: block;
+	margin-bottom: 3px;
+	color: #1d2327;
+}
+
+.wrc-block-name {
+	display: inline-block;
+	font-size: 12px;
+	white-space: nowrap;
+}
+
+.wrc-shortcode-desc {
+	margin: 0 0 6px;
+}
+
+.wrc-attributes-details {
+	margin-top: 4px;
+	cursor: default;
+}
+
+.wrc-attributes-details summary {
+	width: fit-content;
+	cursor: pointer;
+	color: #2271b1;
+	font-size: 12px;
+	font-weight: 500;
+	user-select: none;
+}
+
+.wrc-attributes-details summary:hover {
+	color: #135e96;
+}
+
+.wrc-attributes-list {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 4px 6px;
+	margin-top: 8px;
+}
+
+.wrc-attributes-list code {
+	font-size: 11px;
+	padding: 2px 5px;
+	border-radius: 2px;
+}
+
+/* Support / Review card */
+.wrc-support-card {
+	max-width: 100%;
+	margin-top: 20px;
+	padding: 14px 18px;
+}
+
+.wrc-support-card__body {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px 20px;
+}
+
+.wrc-support-card__text h2 {
+	margin: 0 0 3px;
+	font-size: 14px;
+	line-height: 1.4;
+}
+
+.wrc-support-card__text p {
+	margin: 0;
+	color: #50575e;
+}
+
+.wrc-support-card__actions {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 12px;
+	flex-shrink: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.wrc-shortcode-row {
+		transition: none;
+	}
+}
+
+@media screen and (max-width: 782px) {
+	.wrc-shortcodes-table thead {
+		display: none;
+	}
+
+	.wrc-shortcodes-table,
+	.wrc-shortcodes-table tbody,
+	.wrc-shortcodes-table tr,
+	.wrc-shortcodes-table td {
+		display: block;
+		width: auto;
+	}
+
+	.wrc-shortcodes-table .wrc-col-shortcode,
+	.wrc-shortcodes-table .wrc-col-block,
+	.wrc-shortcodes-table .wrc-col-description {
+		width: auto;
+	}
+
+	.wrc-block-name {
+		white-space: normal;
+	}
+
+	.wrc-shortcodes-table tr {
+		padding: 10px 0;
+		border-bottom: 1px solid #dcdcde;
+	}
+
+	.wrc-shortcodes-table tr:last-child {
+		border-bottom: 0;
+	}
+
+	.wrc-shortcodes-table td {
+		padding: 6px 12px;
+	}
+
+	.wrc-shortcodes-table td::before {
+		content: attr(data-colname);
+		display: block;
+		margin-bottom: 4px;
+		font-weight: 600;
+		color: #1d2327;
+	}
+}

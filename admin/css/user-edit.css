@@ -1,0 +1,197 @@
+/**
+ * WP Referral Code — User Edit & Profile Screen Styles
+ *
+ * Designed to integrate seamlessly with native WordPress user profile forms.
+ *
+ * @package WP_Referral_Code
+ */
+
+.wrc-user-profile-table td p.description {
+	max-width: 68ch;
+}
+
+.wrc-ref-code-input {
+	max-width: 20em;
+}
+
+.wrc-ref-link-row {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+}
+
+.wrc-ref-link-code {
+	display: inline-block;
+	padding: 3px 7px;
+	font-size: 13px;
+	line-height: 1.5;
+	border-radius: 2px;
+	word-break: break-all;
+}
+
+.wrc-ref-link-code a {
+	text-decoration: none;
+}
+
+.wrc-ref-link-code a:hover,
+.wrc-ref-link-code a:focus {
+	text-decoration: underline;
+}
+
+.wrc-copy-ref-link.is-copied {
+	border-color: #00a32a;
+	color: #007017;
+}
+
+.wrc-user-link {
+	font-weight: 500;
+	text-decoration: none;
+}
+
+.wrc-user-link:hover,
+.wrc-user-link:focus {
+	text-decoration: underline;
+}
+
+.wrc-user-handle {
+	margin-inline-start: 6px;
+	color: #646970;
+	font-size: 13px;
+}
+
+.wrc-muted {
+	color: #646970;
+}
+
+/* Invited users list & manual add controls */
+.wrc-invited-users-wrap {
+	max-width: 480px;
+}
+
+.wrc-invited-users-list {
+	margin: 0 0 12px;
+	padding: 0;
+	list-style: none;
+	background: #fff;
+	border: 1px solid #c3c4c7;
+	border-radius: 4px;
+}
+
+.wrc-invited-user-row {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	margin: 0;
+	padding: 8px 12px;
+	border-bottom: 1px solid #f0f0f1;
+}
+
+.wrc-invited-user-row:last-child {
+	border-bottom: 0;
+}
+
+.wrc-invited-user-info {
+	min-width: 0;
+	overflow-wrap: anywhere;
+}
+
+.wrc-invited-user-row .wrc-remove-relation {
+	flex-shrink: 0;
+	font-size: 13px;
+	text-decoration: none;
+}
+
+.wrc-invited-user-row .wrc-remove-relation:hover,
+.wrc-invited-user-row .wrc-remove-relation:focus {
+	text-decoration: underline;
+}
+
+.wrc-invited-user-row .wrc-remove-relation .spinner {
+	float: none;
+	margin: 0;
+}
+
+.wrc-empty-state {
+	margin: 0 0 10px;
+	color: #646970;
+}
+
+.wrc-add-relation-controls {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: stretch;
+	gap: 8px;
+}
+
+.wrc-add-relation-controls .wrc-search-user {
+	width: 300px;
+	max-width: 100%;
+}
+
+/* Align Select2 appearance with WordPress core form controls */
+.wrc-add-relation-controls .select2-container {
+	flex: 1 1 240px;
+	max-width: 340px;
+	display: flex;
+}
+
+.wrc-add-relation-controls .select2-container .selection {
+	width: 100%;
+	display: flex;
+}
+
+.wrc-add-relation-controls .select2-container--default .select2-selection--single {
+	width: 100%;
+	height: auto;
+	min-height: 30px;
+	display: flex;
+	align-items: center;
+	background-color: #fff;
+	border: 1px solid #8c8f94;
+	border-radius: 4px;
+}
+
+.wrc-add-relation-controls .select2-container--default.select2-container--focus .select2-selection--single,
+.wrc-add-relation-controls .select2-container--default.select2-container--open .select2-selection--single {
+	border-color: #2271b1;
+	box-shadow: 0 0 0 1px #2271b1;
+	outline: none;
+}
+
+.wrc-add-relation-controls .select2-container--default .select2-selection--single .select2-selection__rendered {
+	color: #2c3338;
+	font-size: 14px;
+	line-height: 1.4;
+	padding-left: 10px;
+	padding-right: 28px;
+}
+
+.wrc-add-relation-controls .select2-container--default .select2-selection--single .select2-selection__placeholder {
+	color: #646970;
+}
+
+.wrc-add-relation-controls .select2-container--default .select2-selection--single .select2-selection__arrow {
+	height: 100%;
+	right: 4px;
+}
+
+@media screen and (max-width: 782px) {
+	.wrc-add-relation-controls .select2-container {
+		flex-basis: 100%;
+		max-width: 100%;
+	}
+
+	.wrc-add-relation-controls .select2-container--default .select2-selection--single {
+		height: 40px;
+	}
+
+	.wrc-add-relation-controls .select2-container--default .select2-selection--single .select2-selection__rendered {
+		line-height: 38px;
+	}
+
+	.wrc-add-relation-controls .select2-container--default .select2-selection--single .select2-selection__arrow {
+		height: 38px;
+	}
+}

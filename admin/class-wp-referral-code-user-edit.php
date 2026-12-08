@@ -62,26 +62,38 @@ final class Shalior_Grs_User_Edit {
 		add_action( 'profile_update', [ $this, 'update_ref_code' ], 10, 1 );
 		add_action( 'user_profile_update_errors', [ $this, 'validate_ref_code' ], 10, 3 );
 
-		wp_enqueue_script( 'wp-referral-code-main', WP_REFERRAL_CODE_URI . 'admin/js/main.min.js', [], WP_REFERRAL_CODE_VERSION, false );
-		wp_enqueue_script( 'select2', WP_REFERRAL_CODE_URI . 'admin/js/select2.full.min.js', [ 'jquery' ], WP_REFERRAL_CODE_VERSION, true );
 		wp_enqueue_style( 'select2', WP_REFERRAL_CODE_URI . 'admin/css/select2.min.css', [], WP_REFERRAL_CODE_VERSION, 'all' );
+		wp_enqueue_style( 'wp-referral-code-user-edit', WP_REFERRAL_CODE_URI . 'admin/css/user-edit.css', [ 'select2' ], WP_REFERRAL_CODE_VERSION, 'all' );
+
+		wp_enqueue_script( 'select2', WP_REFERRAL_CODE_URI . 'admin/js/select2.full.min.js', [ 'jquery' ], WP_REFERRAL_CODE_VERSION, true );
+		wp_enqueue_script( 'wp-referral-code-main', WP_REFERRAL_CODE_URI . 'admin/js/main.min.js', [ 'jquery', 'select2' ], WP_REFERRAL_CODE_VERSION, true );
+
 		wp_localize_script(
 			'wp-referral-code-main',
 			'WPReferralCode',
 			[
-				'alert'          => [
-					'title'       => __( 'Are you sure?', 'wp-referral-code' ),
-					'text'        => __( 'You won\'t be able to revert this!', 'wp-referral-code' ),
-					'confirmText' => __( 'Yes, delete it!', 'wp-referral-code' ),
+				'alert'             => [
+					'title'       => __( 'Remove referral relation?', 'wp-referral-code' ),
+					'text'        => __( 'This removes the user from the invited list and clears their referrer.', 'wp-referral-code' ),
+					'confirmText' => __( 'Remove', 'wp-referral-code' ),
 					'cancelText'  => __( 'Cancel', 'wp-referral-code' ),
-					'error'       => __( 'Something went wrong!', 'wp-referral-code' ),
+					'error'       => __( 'Could not update referral relation', 'wp-referral-code' ),
 				],
-				'confirmedAlert' => [
-					'title' => __( 'Deleted!', 'wp-referral-code' ),
-					'text'  => __( 'The relation has been deleted.', 'wp-referral-code' ),
+				'confirmedAlert'    => [
+					'title' => __( 'Removed', 'wp-referral-code' ),
+					'text'  => __( 'The referral relation has been removed.', 'wp-referral-code' ),
 				],
-				'nonce'          => wp_create_nonce( 'wp_referral_code_delete_user_relation_nonce' ),
-				'nonceAdd'       => wp_create_nonce( 'wp_referral_code_add_user_relation_nonce' ),
+				'labels'            => [
+					'remove'       => __( 'Remove', 'wp-referral-code' ),
+					'failed'       => __( 'Failed', 'wp-referral-code' ),
+					'copy'         => __( 'Copy', 'wp-referral-code' ),
+					'copied'       => __( 'Copied!', 'wp-referral-code' ),
+					'copiedNotice' => __( 'Referral link copied to clipboard.', 'wp-referral-code' ),
+				],
+				'searchPlaceholder' => __( 'Search by name, username, or email…', 'wp-referral-code' ),
+				'nonce'             => wp_create_nonce( 'wp_referral_code_delete_user_relation_nonce' ),
+				'nonceAdd'          => wp_create_nonce( 'wp_referral_code_add_user_relation_nonce' ),
+				'nonceSearch'       => wp_create_nonce( 'wp_referral_code_search_user_select2' ),
 			]
 		);
 	}
@@ -151,7 +163,7 @@ final class Shalior_Grs_User_Edit {
 		}
 
 		if ( isset( $user->ID ) && $ref_code_owner_id !== (int) $user->ID ) {
-			$errors->add( 'unique-ref-code', __( 'Submitted refer code is already in use', 'wp-referral-code' ) );
+			$errors->add( 'unique-ref-code', __( 'That referral code is already assigned to another user.', 'wp-referral-code' ) );
 		}
 	}
 
@@ -184,7 +196,7 @@ final class Shalior_Grs_User_Edit {
 		if ( $to_add_user_id === $referrer_id ) {
 			wp_send_json_error(
 				[
-					'error' => __( 'You can not add yourself as a referrer', 'wp-referral-code' ),
+					'error' => __( 'A user cannot be added as their own referrer.', 'wp-referral-code' ),
 				],
 				200
 			);
@@ -195,7 +207,7 @@ final class Shalior_Grs_User_Edit {
 		if ( $already_has_referrer ) {
 			wp_send_json_error(
 				[
-					'error' => __( 'User already has a referrer, You might want to first delete the relation', 'wp-referral-code' ),
+					'error' => __( 'This user already has a referrer. Remove their existing relation first.', 'wp-referral-code' ),
 				],
 				200
 			);
@@ -235,11 +247,42 @@ final class Shalior_Grs_User_Edit {
 		$ref_code = new WP_Refer_Code( $user_id );
 
 		ob_start();
-		include WP_REFERRAL_CODE_PATH . '/admin/partials/wp-referral-code-admin-invited-users.php';
-		include WP_REFERRAL_CODE_PATH . '/admin/partials/wp-referral-code-admin-update-ref-code.php';
+		?>
+		<h2 id="wp-referral-code-user-edit"><?php esc_html_e( 'WP Referral Code', 'wp-referral-code' ); ?></h2>
+		<?php wp_nonce_field( 'update_ref_code', 'wrc_update_ref_code_nonce' ); ?>
+		<table class="form-table wrc-user-profile-table" role="presentation">
+			<tbody>
+				<?php
+				include WP_REFERRAL_CODE_PATH . '/admin/partials/wp-referral-code-admin-update-ref-code.php';
+				include WP_REFERRAL_CODE_PATH . '/admin/partials/wp-referral-code-admin-invited-users.php';
+				?>
+			</tbody>
+		</table>
+		<?php
 		// phpcs:disable WordPress.Security.EscapeOutput.OutputNotEscaped
 		echo ob_get_clean();
 		// phpcs:enable
+	}
+
+	/**
+	 * Returns a readable display name for a user with fallback to display_name and user_login.
+	 *
+	 * @param WP_User $user User object.
+	 *
+	 * @return string
+	 */
+	public static function format_user_name( WP_User $user ): string {
+		$full_name = trim( (string) $user->first_name . ' ' . (string) $user->last_name );
+		if ( '' !== $full_name ) {
+			return $full_name;
+		}
+
+		$display_name = trim( (string) $user->display_name );
+		if ( '' !== $display_name ) {
+			return $display_name;
+		}
+
+		return (string) $user->user_login;
 	}
 
 	/**
