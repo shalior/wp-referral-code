@@ -1,0 +1,95 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "wp-referral-code/copy-ref-link",
+  "version": "1.0.0",
+  "title": "Copy Referral Link",
+  "category": "wp-referral-code",
+  "icon": "clipboard",
+  "description": "Displays an interactive box for users to copy and share their referral link or code.",
+  "keywords": [
+    "referral",
+    "copy",
+    "clipboard",
+    "share",
+    "link",
+    "box"
+  ],
+  "textdomain": "wp-referral-code",
+  "supports": {
+    "html": false,
+    "align": [
+      "wide",
+      "full"
+    ],
+    "color": {
+      "text": true,
+      "background": true
+    },
+    "typography": {
+      "fontSize": true,
+      "lineHeight": true
+    },
+    "spacing": {
+      "margin": true,
+      "padding": true
+    }
+  },
+  "attributes": {
+    "copyTarget": {
+      "type": "string",
+      "default": "ref_link"
+    },
+    "label": {
+      "type": "string",
+      "default": ""
+    },
+    "buttonText": {
+      "type": "string",
+      "default": ""
+    },
+    "showIcon": {
+      "type": "boolean",
+      "default": true
+    },
+    "copiedText": {
+      "type": "string",
+      "default": ""
+    },
+    "buttonPosition": {
+      "type": "string",
+      "default": "right"
+    },
+    "buttonBgColor": {
+      "type": "string",
+      "default": ""
+    },
+    "buttonTextColor": {
+      "type": "string",
+      "default": ""
+    },
+    "inputBgColor": {
+      "type": "string",
+      "default": ""
+    },
+    "inputTextColor": {
+      "type": "string",
+      "default": ""
+    },
+    "borderRadius": {
+      "type": "number",
+      "default": 3
+    },
+    "loggedOutMessage": {
+      "type": "string",
+      "default": ""
+    },
+    "previewSampleData": {
+      "type": "boolean",
+      "default": false
+    }
+  },
+  "editorScript": "file:./index.js",
+  "style": "wrc-copy-ref-link-styles",
+  "viewScript": "wrc-copy-ref-link"
+}

@@ -25,13 +25,16 @@ if ( ! defined( 'WPINC' ) ) {
 </div>
 
 <div class="wrap wrc-shortcodes-table">
-	<h1><?php esc_html_e( 'Available shortcodes', 'wp-referral-code' ); ?></h1>
-	<span style="margin: .5rem 0"><?php esc_html_e( 'Click on Shortcode to copy it', 'wp-referral-code' ); ?></span>
+	<h1><?php esc_html_e( 'Available Shortcodes & Editor Blocks', 'wp-referral-code' ); ?></h1>
+	<p class="description">
+		<?php esc_html_e( 'Click any shortcode to copy it. Each shortcode also has a matching Block Editor block under the "WP Referral Code" category with live preview and visual customization controls.', 'wp-referral-code' ); ?>
+	</p>
 	<table>
 		<thead>
 		<tr>
 			<th><?php esc_html_e( 'Shortcode', 'wp-referral-code' ); ?></th>
-			<th><?php esc_html_e( 'Description', 'wp-referral-code' ); ?></th>
+			<th><?php esc_html_e( 'Editor Block', 'wp-referral-code' ); ?></th>
+			<th><?php esc_html_e( 'Description & Optional Attributes', 'wp-referral-code' ); ?></th>
 		</tr>
 		</thead>
 		<tbody>
@@ -40,8 +43,15 @@ if ( ! defined( 'WPINC' ) ) {
 				[wp-referral-code var="copy_ref_link"]
 			</td>
 			<td>
-				<?php esc_html_e( 'Copy Referral Link', 'wp-referral-code' ); ?><br>
-				<?php esc_html_e( 'Displays a user-friendly box that allows the current user to easily copy their referral link', 'wp-referral-code' ); ?>
+				<strong><?php esc_html_e( 'Copy Referral Link', 'wp-referral-code' ); ?></strong><br>
+				<code>wp-referral-code/copy-ref-link</code>
+			</td>
+			<td>
+				<?php esc_html_e( 'Displays a user-friendly box that allows the current user to easily copy their referral link or code.', 'wp-referral-code' ); ?><br>
+				<small>
+					<strong><?php esc_html_e( 'Options:', 'wp-referral-code' ); ?></strong>
+					<code>copy_target</code> (ref_link|ref_code), <code>label</code>, <code>button_text</code>, <code>show_icon</code>, <code>copied_text</code>, <code>button_position</code> (right|left), <code>button_bg_color</code>, <code>button_text_color</code>, <code>input_bg_color</code>, <code>input_text_color</code>, <code>border_radius</code>, <code>logged_out_message</code>
+				</small>
 			</td>
 		</tr>
 		<tr>
@@ -49,8 +59,15 @@ if ( ! defined( 'WPINC' ) ) {
 				[wp-referral-code var="ref_code"]
 			</td>
 			<td>
-				<?php esc_html_e( 'Referral Code', 'wp-referral-code' ); ?><br>
-				<?php esc_html_e( 'Displays the current user\'s unique referral code', 'wp-referral-code' ); ?>
+				<strong><?php esc_html_e( 'Referral Code', 'wp-referral-code' ); ?></strong><br>
+				<code>wp-referral-code/ref-code</code>
+			</td>
+			<td>
+				<?php esc_html_e( 'Displays the current user\'s unique referral code.', 'wp-referral-code' ); ?><br>
+				<small>
+					<strong><?php esc_html_e( 'Options:', 'wp-referral-code' ); ?></strong>
+					<code>prefix</code>, <code>suffix</code>, <code>tag</code> (span|p|div|code|strong), <code>copy_on_click</code>, <code>copied_text</code>, <code>logged_out_message</code>
+				</small>
 			</td>
 		</tr>
 
@@ -59,8 +76,15 @@ if ( ! defined( 'WPINC' ) ) {
 				[wp-referral-code var="ref_link"]
 			</td>
 			<td>
-				<?php esc_html_e( 'Referral Link', 'wp-referral-code' ); ?><br>
-				<?php esc_html_e( 'Displays the referral link specific to the current user. This includes the user\'s referral code and registration link for new users', 'wp-referral-code' ); ?>
+				<strong><?php esc_html_e( 'Referral Link', 'wp-referral-code' ); ?></strong><br>
+				<code>wp-referral-code/ref-link</code>
+			</td>
+			<td>
+				<?php esc_html_e( 'Displays the referral link specific to the current user, including their referral code and registration URL.', 'wp-referral-code' ); ?><br>
+				<small>
+					<strong><?php esc_html_e( 'Options:', 'wp-referral-code' ); ?></strong>
+					<code>as_link</code>, <code>link_text</code>, <code>open_in_new_tab</code>, <code>prefix</code>, <code>suffix</code>, <code>logged_out_message</code>
+				</small>
 			</td>
 		</tr>
 
@@ -69,8 +93,15 @@ if ( ! defined( 'WPINC' ) ) {
 				[wp-referral-code var="invited_count"]
 			</td>
 			<td>
-				<?php esc_html_e( 'Invited User Count', 'wp-referral-code' ); ?><br>
-				<?php esc_html_e( 'Displays the number of users that the current user has successfully referred', 'wp-referral-code' ); ?>
+				<strong><?php esc_html_e( 'Invited Users Count', 'wp-referral-code' ); ?></strong><br>
+				<code>wp-referral-code/invited-count</code>
+			</td>
+			<td>
+				<?php esc_html_e( 'Displays the number of users that the current user has successfully referred.', 'wp-referral-code' ); ?><br>
+				<small>
+					<strong><?php esc_html_e( 'Options:', 'wp-referral-code' ); ?></strong>
+					<code>prefix</code>, <code>suffix</code>, <code>singular_label</code>, <code>plural_label</code>, <code>zero_text</code>, <code>logged_out_message</code>
+				</small>
 			</td>
 		</tr>
 
@@ -79,8 +110,15 @@ if ( ! defined( 'WPINC' ) ) {
 				[wp-referral-code var="invited_list"]
 			</td>
 			<td>
-				<?php esc_html_e( 'Invited User List', 'wp-referral-code' ); ?><br>
-				<?php esc_html_e( 'Displays a list of users that the current user has successfully referred. The default display is the list of usernames, but you can use hooks to customize the display', 'wp-referral-code' ); ?>
+				<strong><?php esc_html_e( 'Invited Users List', 'wp-referral-code' ); ?></strong><br>
+				<code>wp-referral-code/invited-list</code>
+			</td>
+			<td>
+				<?php esc_html_e( 'Displays a list of users that the current user has successfully referred. Hooks remain supported for custom formatting.', 'wp-referral-code' ); ?><br>
+				<small>
+					<strong><?php esc_html_e( 'Options:', 'wp-referral-code' ); ?></strong>
+					<code>list_style</code> (ul|ol), <code>display_field</code>, <code>show_avatar</code>, <code>avatar_size</code>, <code>show_date</code>, <code>limit</code>, <code>order</code> (asc|desc), <code>empty_message</code>, <code>logged_out_message</code>
+				</small>
 			</td>
 		</tr>
 
@@ -89,8 +127,15 @@ if ( ! defined( 'WPINC' ) ) {
 				[wp-referral-code var="most_referring_users"]
 			</td>
 			<td>
-				<?php esc_html_e( 'Top Referring Users', 'wp-referral-code' ); ?><br>
-				<?php esc_html_e( 'Displays a list of the top referring users. By default, the list displays the top 10 users, but you can use hooks to customize the number of users displayed', 'wp-referral-code' ); ?>
+				<strong><?php esc_html_e( 'Top Referring Users', 'wp-referral-code' ); ?></strong><br>
+				<code>wp-referral-code/most-referring-users</code>
+			</td>
+			<td>
+				<?php esc_html_e( 'Displays a leaderboard table of the top referring users.', 'wp-referral-code' ); ?><br>
+				<small>
+					<strong><?php esc_html_e( 'Options:', 'wp-referral-code' ); ?></strong>
+					<code>limit</code>, <code>display_field</code>, <code>show_rank</code>, <code>show_avatar</code>, <code>avatar_size</code>, <code>show_header</code>, <code>rank_heading</code>, <code>user_heading</code>, <code>count_heading</code>, <code>striped</code>, <code>show_to_guests</code>, <code>empty_message</code>, <code>logged_out_message</code>
+				</small>
 			</td>
 		</tr>
 		</tbody>

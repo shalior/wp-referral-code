@@ -18,78 +18,141 @@ if ( ! defined( 'WPINC' ) ) {
  * @return string
  */
 function wp_referral_code_user_param( $atts = [] ): string {
-	global $wpdb;
-
-	// Nothing for not logged-in users.
-	if ( ! is_user_logged_in() ) {
-		return '';
-	}
-
 	$atts = shortcode_atts(
-		[ 'var' => '' ],
+		[
+			'var'                => '',
+			'logged_out_message' => '',
+			'prefix'             => '',
+			'suffix'             => '',
+			'tag'                => '',
+			'copy_on_click'      => 'false',
+			'copied_text'        => '',
+			'as_link'            => 'false',
+			'link_text'          => '',
+			'open_in_new_tab'    => 'false',
+			'singular_label'     => '',
+			'plural_label'       => '',
+			'zero_text'          => '',
+			'list_style'         => 'ul',
+			'display_field'      => 'user_login',
+			'show_avatar'        => 'false',
+			'avatar_size'        => 32,
+			'show_date'          => 'false',
+			'limit'              => 0,
+			'order'              => 'asc',
+			'empty_message'      => '',
+			'show_rank'          => 'false',
+			'show_header'        => 'true',
+			'rank_heading'       => '',
+			'user_heading'       => '',
+			'count_heading'      => '',
+			'striped'            => 'false',
+			'show_to_guests'     => 'false',
+			'copy_target'        => 'ref_link',
+			'label'              => '',
+			'button_text'        => '',
+			'show_icon'          => 'true',
+			'button_position'    => 'right',
+			'button_bg_color'    => '',
+			'button_text_color'  => '',
+			'input_bg_color'     => '',
+			'input_text_color'   => '',
+			'border_radius'      => '',
+		],
 		is_array( $atts ) ? $atts : [],
 		'wp-referral-code'
 	);
 
-	$para     = (string) $atts['var'];
-	$user_id  = get_current_user_id();
-	$ref_code = new WP_Refer_Code( $user_id );
+	$para = (string) $atts['var'];
 
 	switch ( $para ) {
-		case 'ref_code': // [wp-referral-code var="ref_code"]
-			return $ref_code->get_ref_code();
-
-		case 'ref_link': // [wp-referral-code var="ref_link"]
-			return $ref_code->get_ref_link();
-
-		case 'invited_count': // [wp-referral-code var="invited_count"]
-			return (string) count( $ref_code->get_invited_users_id() );
-
-		case 'most_referring_users': // [wp-referral-code var="most_referring_users"]
-			$limit = (int) apply_filters( 'wp_referral_code_invited_limit_most_referring', 10 );
-
-			$results = $wpdb->get_results(
-				$wpdb->prepare(
-					"SELECT COUNT(meta_value) as counted, meta_value as id FROM {$wpdb->usermeta} WHERE meta_key = %s AND meta_value IS NOT NULL AND meta_value != '' GROUP BY meta_value ORDER BY counted DESC LIMIT %d",
-					WP_Refer_Code::META_REFERRER_ID,
-					$limit
-				),
-				ARRAY_A
+		case 'ref_code':
+			return WP_Referral_Code_Renderer::render_ref_code(
+				[
+					'prefix'             => $atts['prefix'],
+					'suffix'             => $atts['suffix'],
+					'tag'                => $atts['tag'],
+					'copy_on_click'      => $atts['copy_on_click'],
+					'copied_text'        => $atts['copied_text'],
+					'logged_out_message' => $atts['logged_out_message'],
+				]
 			);
 
-			ob_start();
-			require WP_REFERRAL_CODE_PATH . 'public/partials/most-referring-list.php';
-
-			return (string) ob_get_clean();
-
-		case 'invited_list': // [wp-referral-code var="invited_list"]
-			$invited_users = $ref_code->get_invited_users_id();
-			ob_start();
-			require WP_REFERRAL_CODE_PATH . 'public/partials/invited-list.php';
-
-			return (string) ob_get_clean();
-
-		case 'copy_ref_link': // [wp-referral-code var="copy_ref_link"]
-			wp_enqueue_script( 'jquery' );
-			wp_enqueue_script( 'clipboard' );
-			wp_enqueue_script(
-				'wrc-copy-ref-link',
-				plugin_dir_url( __FILE__ ) . 'js/wp-referral-code-public.js',
-				[ 'jquery', 'clipboard' ],
-				WP_REFERRAL_CODE_VERSION,
-				true
-			);
-			wp_enqueue_style(
-				'wrc-copy-ref-link-styles',
-				plugin_dir_url( __FILE__ ) . 'css/wp-referral-code-copy-link.css',
-				[],
-				WP_REFERRAL_CODE_VERSION
+		case 'ref_link':
+			return WP_Referral_Code_Renderer::render_ref_link(
+				[
+					'as_link'            => $atts['as_link'],
+					'link_text'          => $atts['link_text'],
+					'open_in_new_tab'    => $atts['open_in_new_tab'],
+					'prefix'             => $atts['prefix'],
+					'suffix'             => $atts['suffix'],
+					'logged_out_message' => $atts['logged_out_message'],
+				]
 			);
 
-			ob_start();
-			require WP_REFERRAL_CODE_PATH . 'public/partials/copy-ref-link-box.php';
+		case 'invited_count':
+			return WP_Referral_Code_Renderer::render_invited_count(
+				[
+					'prefix'             => $atts['prefix'],
+					'suffix'             => $atts['suffix'],
+					'singular_label'     => $atts['singular_label'],
+					'plural_label'       => $atts['plural_label'],
+					'zero_text'          => $atts['zero_text'],
+					'logged_out_message' => $atts['logged_out_message'],
+				]
+			);
 
-			return (string) ob_get_clean();
+		case 'most_referring_users':
+			return WP_Referral_Code_Renderer::render_most_referring_users(
+				[
+					'limit'              => $atts['limit'],
+					'display_field'      => $atts['display_field'],
+					'show_rank'          => $atts['show_rank'],
+					'show_avatar'        => $atts['show_avatar'],
+					'avatar_size'        => $atts['avatar_size'],
+					'show_header'        => $atts['show_header'],
+					'rank_heading'       => $atts['rank_heading'],
+					'user_heading'       => $atts['user_heading'],
+					'count_heading'      => $atts['count_heading'],
+					'is_striped'         => $atts['striped'],
+					'empty_message'      => $atts['empty_message'],
+					'show_to_guests'     => $atts['show_to_guests'],
+					'logged_out_message' => $atts['logged_out_message'],
+				]
+			);
+
+		case 'invited_list':
+			return WP_Referral_Code_Renderer::render_invited_list(
+				[
+					'list_style'         => $atts['list_style'],
+					'display_field'      => $atts['display_field'],
+					'show_avatar'        => $atts['show_avatar'],
+					'avatar_size'        => $atts['avatar_size'],
+					'show_date'          => $atts['show_date'],
+					'limit'              => $atts['limit'],
+					'order'              => $atts['order'],
+					'empty_message'      => $atts['empty_message'],
+					'logged_out_message' => $atts['logged_out_message'],
+				]
+			);
+
+		case 'copy_ref_link':
+			return WP_Referral_Code_Renderer::render_copy_ref_link(
+				[
+					'copy_target'        => $atts['copy_target'],
+					'label'              => $atts['label'],
+					'button_text'        => $atts['button_text'],
+					'show_icon'          => $atts['show_icon'],
+					'copied_text'        => $atts['copied_text'],
+					'button_position'    => $atts['button_position'],
+					'button_bg_color'    => $atts['button_bg_color'],
+					'button_text_color'  => $atts['button_text_color'],
+					'input_bg_color'     => $atts['input_bg_color'],
+					'input_text_color'   => $atts['input_text_color'],
+					'border_radius'      => $atts['border_radius'],
+					'logged_out_message' => $atts['logged_out_message'],
+				]
+			);
 	}
 
 	return '';

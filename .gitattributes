@@ -5,6 +5,8 @@
 /tests export-ignore
 /vendor/ export-ignore
 /node_modules export-ignore
+/blocks/src export-ignore
+/blocks/webpack.config.js export-ignore
 
 /.babelrc export-ignore
 /.editorconfig export-ignore

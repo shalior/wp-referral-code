@@ -13,6 +13,9 @@
     <!-- Exclude the Node Modules directory. -->
     <exclude-pattern>/node_modules/*</exclude-pattern>
 
+    <!-- Exclude compiled Gutenberg block assets (*.asset.php). -->
+    <exclude-pattern>/blocks/build/*</exclude-pattern>
+
     <!-- Exclude index.php files. -->
     <exclude-pattern>*/index.php</exclude-pattern>
     <exclude-pattern>*/bootstrap.php</exclude-pattern>

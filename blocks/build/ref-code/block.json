@@ -1,0 +1,77 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "wp-referral-code/ref-code",
+  "version": "1.0.0",
+  "title": "Referral Code",
+  "category": "wp-referral-code",
+  "icon": "tickets-alt",
+  "description": "Displays the current user's unique referral code.",
+  "keywords": [
+    "referral",
+    "code",
+    "invite",
+    "affiliate"
+  ],
+  "textdomain": "wp-referral-code",
+  "supports": {
+    "html": false,
+    "color": {
+      "text": true,
+      "background": true
+    },
+    "typography": {
+      "fontSize": true,
+      "lineHeight": true,
+      "__experimentalFontWeight": true,
+      "__experimentalLetterSpacing": true,
+      "__experimentalTextTransform": true
+    },
+    "spacing": {
+      "margin": true,
+      "padding": true
+    },
+    "__experimentalBorder": {
+      "color": true,
+      "radius": true,
+      "style": true,
+      "width": true
+    }
+  },
+  "attributes": {
+    "prefix": {
+      "type": "string",
+      "default": ""
+    },
+    "suffix": {
+      "type": "string",
+      "default": ""
+    },
+    "tag": {
+      "type": "string",
+      "default": "span"
+    },
+    "copyOnClick": {
+      "type": "boolean",
+      "default": false
+    },
+    "copiedText": {
+      "type": "string",
+      "default": ""
+    },
+    "textAlign": {
+      "type": "string",
+      "default": ""
+    },
+    "loggedOutMessage": {
+      "type": "string",
+      "default": ""
+    },
+    "previewSampleData": {
+      "type": "boolean",
+      "default": false
+    }
+  },
+  "editorScript": "file:./index.js",
+  "style": "wrc-public-styles"
+}

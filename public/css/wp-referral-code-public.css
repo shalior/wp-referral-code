@@ -1,0 +1,115 @@
+.wrc-invited-users {
+	list-style-position: outside;
+	padding-left: 1.25em;
+}
+
+.wrc-invited-users.wrc-has-avatars {
+	list-style: none;
+	padding-left: 0;
+}
+
+.wrc-invited-user-item {
+	display: flex;
+	align-items: center;
+	gap: 0.6em;
+	margin-bottom: 0.4em;
+}
+
+.wrc-invited-users:not(.wrc-has-avatars) .wrc-invited-user-item {
+	display: list-item;
+}
+
+.wrc-invited-user-date {
+	opacity: 0.7;
+	font-size: 0.875em;
+	margin-left: 0.4em;
+}
+
+.wrc-avatar {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	border-radius: 50%;
+	overflow: hidden;
+	flex-shrink: 0;
+	vertical-align: middle;
+}
+
+.wrc-sample-avatar {
+	background-color: #dcdcde;
+	color: #50575e;
+}
+
+.wrc-most-referring-table {
+	width: 100%;
+	border-collapse: collapse;
+}
+
+.wrc-most-referring-table th,
+.wrc-most-referring-table td {
+	padding: 0.6em 0.85em;
+	text-align: left;
+	border-bottom: 1px solid rgba(0, 0, 0, 0.12);
+}
+
+.wrc-most-referring-thead th,
+.wrc-most-referring-thead td {
+	font-weight: 600;
+}
+
+.wrc-most-referring-table.wrc-table-striped .wrc-most-referring-tbody tr:nth-child(odd) {
+	background-color: rgba(0, 0, 0, 0.04);
+}
+
+.wrc-most-referring-rank-col {
+	width: 3em;
+}
+
+.wrc-most-referring-user-cell {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.6em;
+}
+
+.wrc-copy-on-click {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.45em;
+	background: transparent;
+	border: 1px dashed currentColor;
+	border-radius: 4px;
+	padding: 0.2em 0.55em;
+	font: inherit;
+	color: inherit;
+	cursor: pointer;
+	transition: opacity 150ms ease;
+}
+
+.wrc-copy-on-click:hover,
+.wrc-copy-on-click:focus-visible {
+	opacity: 0.8;
+}
+
+.wrc-copy-feedback {
+	font-size: 0.8em;
+	font-weight: 600;
+	opacity: 0;
+	transition: opacity 200ms ease;
+}
+
+.wrc-copy-feedback.is-visible {
+	opacity: 1;
+}
+
+.wrc-logged-out-message {
+	margin: 0;
+}
+
+.wrc-block-editor-placeholder {
+	padding: 0.75rem 1rem;
+	border: 1px dashed #8c8f94;
+	border-radius: 4px;
+	font-size: 0.875rem;
+	color: #50575e;
+	background: rgba(0, 0, 0, 0.02);
+}

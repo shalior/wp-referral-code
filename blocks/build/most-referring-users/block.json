@@ -1,0 +1,103 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "wp-referral-code/most-referring-users",
+  "version": "1.0.0",
+  "title": "Top Referring Users",
+  "category": "wp-referral-code",
+  "icon": "awards",
+  "description": "Displays a leaderboard table of users with the most referrals.",
+  "keywords": [
+    "referral",
+    "leaderboard",
+    "top",
+    "most",
+    "ranking"
+  ],
+  "textdomain": "wp-referral-code",
+  "supports": {
+    "html": false,
+    "align": [
+      "wide",
+      "full"
+    ],
+    "color": {
+      "text": true,
+      "background": true
+    },
+    "typography": {
+      "fontSize": true,
+      "lineHeight": true
+    },
+    "spacing": {
+      "margin": true,
+      "padding": true
+    },
+    "__experimentalBorder": {
+      "color": true,
+      "radius": true,
+      "style": true,
+      "width": true
+    }
+  },
+  "attributes": {
+    "limit": {
+      "type": "number",
+      "default": 10
+    },
+    "displayField": {
+      "type": "string",
+      "default": "user_login"
+    },
+    "showRank": {
+      "type": "boolean",
+      "default": false
+    },
+    "showAvatar": {
+      "type": "boolean",
+      "default": false
+    },
+    "avatarSize": {
+      "type": "number",
+      "default": 32
+    },
+    "showHeader": {
+      "type": "boolean",
+      "default": true
+    },
+    "rankHeading": {
+      "type": "string",
+      "default": ""
+    },
+    "userHeading": {
+      "type": "string",
+      "default": ""
+    },
+    "countHeading": {
+      "type": "string",
+      "default": ""
+    },
+    "isStriped": {
+      "type": "boolean",
+      "default": false
+    },
+    "emptyMessage": {
+      "type": "string",
+      "default": ""
+    },
+    "showToGuests": {
+      "type": "boolean",
+      "default": true
+    },
+    "loggedOutMessage": {
+      "type": "string",
+      "default": ""
+    },
+    "previewSampleData": {
+      "type": "boolean",
+      "default": false
+    }
+  },
+  "editorScript": "file:./index.js",
+  "style": "wrc-public-styles"
+}

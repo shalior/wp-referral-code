@@ -56,6 +56,11 @@ class WP_Referral_Code_Public {
 	 * @return void
 	 */
 	public function load_dependencies(): void {
-		require_once WP_REFERRAL_CODE_PATH . '/public/shortcode-wp-referral-code.php';
+		require_once WP_REFERRAL_CODE_PATH . 'public/class-wp-referral-code-renderer.php';
+		require_once WP_REFERRAL_CODE_PATH . 'public/shortcode-wp-referral-code.php';
+		require_once WP_REFERRAL_CODE_PATH . 'blocks/class-wp-referral-code-blocks.php';
+
+		add_action( 'init', [ 'WP_Referral_Code_Renderer', 'register_assets' ], 5 );
+		new WP_Referral_Code_Blocks();
 	}
 }

@@ -14,12 +14,16 @@
     "phpcs:fix": "phpcbf -p .",
     "phpcs": "phpcs -p -s -n .",
     "watch": "webpack -w",
-    "build": "webpack",
-    "bundle": "dir-archiver --src . --dest ../wp-referral-code.zip --exclude .gitignore package.json node_modules *.sh webpack.config.js phpcs.xml phpunit.xml.dist *.cache vendor tests .idea .github"
+    "watch:blocks": "wp-scripts start --config blocks/webpack.config.js --webpack-src-dir=blocks/src --output-path=blocks/build",
+    "build:admin": "webpack --config webpack.config.js",
+    "build:blocks": "wp-scripts build --config blocks/webpack.config.js --webpack-src-dir=blocks/src --output-path=blocks/build",
+    "build": "npm run build:admin && npm run build:blocks",
+    "bundle": "dir-archiver --src . --dest ../wp-referral-code.zip --exclude .gitignore package.json node_modules *.sh webpack.config.js blocks/src blocks/webpack.config.js phpcs.xml phpunit.xml.dist *.cache vendor tests .idea .github"
   },
   "devDependencies": {
     "@babel/core": "^7.14.3",
     "@babel/preset-env": "^7.14.2",
+    "@wordpress/scripts": "^30.0.0",
     "babel-loader": "^8.2.2",
     "compression-webpack-plugin": "^10.0.0",
     "dir-archiver": "^2.0.0",
