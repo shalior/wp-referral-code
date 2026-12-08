@@ -1,4 +1,20 @@
+const path = require( 'path' );
 const defaultConfig = require( '@wordpress/scripts/config/webpack.config' );
+
+const wpScriptsDir = path.dirname(
+	require.resolve( '@wordpress/scripts/package.json' )
+);
+const babelPresetDir = path.dirname(
+	require.resolve( '@wordpress/babel-preset-default/package.json', {
+		paths: [ wpScriptsDir ],
+	} )
+);
+const transformReactJsx = require.resolve(
+	'@babel/plugin-transform-react-jsx',
+	{
+		paths: [ babelPresetDir, wpScriptsDir ],
+	}
+);
 
 /**
  * Override Babel JSX transform to classic wp.element.createElement so compiled
@@ -39,9 +55,7 @@ const rules = defaultConfig.module.rules.map( ( rule ) => {
 					plugins: [
 						...( loader.options?.plugins || [] ),
 						[
-							require.resolve(
-								'@babel/plugin-transform-react-jsx'
-							),
+							transformReactJsx,
 							{
 								runtime: 'classic',
 								pragma: 'wp.element.createElement',
