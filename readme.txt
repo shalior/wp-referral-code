@@ -2,7 +2,7 @@
 Contributors: shalior
 Tags: referral marketing, refer, referral, affiliate, affiliate marketing
 Requires at least: 6.0
-Tested up to: 6.7
+Tested up to: 7.1
 Requires PHP: 7.4
 Stable tag: 2.0.0
 License: GPLv2 or later
@@ -45,14 +45,14 @@ Unminified source code for the compiled Block Editor JavaScript bundles (`blocks
 == Changelog ==
 
 = 2.0.0 =
-* Drop support for PHP 5.6 and WordPress versions below 6.0 (now requires PHP 7.4+ and WordPress 6.0+)
-* Add 6 dynamic Gutenberg editor blocks under the "WP Referral Code" category with live preview, sample-data preview toggle, and native styling/Inspector controls
-* Refactor shortcode and block rendering into a shared renderer and add backward-compatible customization options to all shortcodes
-* Stop generating referral codes for all users on plugin activation (codes are now generated lazily on demand)
-* Show referral information on user profile pages (`profile.php`) in addition to user edit pages (`user-edit.php`)
-* Centralize plugin options and user meta key constants without breaking existing data or hooks
-* Harden AJAX handlers with capability checks and proper user existence validation
-* Fix users table invite count sorting, multi-instance copy link tooltips, shortcode empty-attribute/HTML table markup, and referral relation deletion cleanup
+* Added 6 Block Editor (Gutenberg) blocks under the "WP Referral Code" category with live preview and customization controls
+* Redesigned the plugin settings page and user referral management screens, and added an option to reset a user's referral code
+* Added new customization options to all shortcodes while staying backward compatible with existing setups
+* Referral information is now visible on your own Profile page as well as on other users' Edit User screens
+* Faster plugin activation — referral codes are now created automatically when needed instead of for all users at once
+* Improved security when managing referrals in the WordPress admin
+* Fixed sorting by invite count in the Users list, copy-link tooltips when multiple boxes appear on the same page, and cleanup when removing referrals
+* Updated minimum requirements to PHP 7.4+ and WordPress 6.0+
 
 = 1.4.12 =
 * minor fix to ensure default options are used
